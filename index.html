@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MORBAANI – Soul of the Pink City. Visual design system and brand style guide for Minimal Jaipur Luxury fashion."
+  />
+  <title>MORBAANI — Rooted in Jaipur. Styled for Today.</title>
+
+  <!-- Brand Typography: Cormorant Garamond, DM Sans & Italianno -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Italianno&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Compiled Tailwind CSS & Morbaani Design System Stylesheets -->
+  <link rel="stylesheet" href="./css/tailwind.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body id="top" class="bg-ivory text-ink font-sans antialiased">
+
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="morb-announcement" role="region" aria-label="Brand Announcement">
+    <div class="morb-container">
+      <div class="morb-announcement__inner">
+        <a href="#collections" data-nav-action="Explore Our New Collection" class="morb-announcement__link">
+          <span>A Little Jaipur in Every Thread</span>
+          <span class="morb-announcement__divider" aria-hidden="true">|</span>
+          <span class="morb-announcement__cta">Explore Our New Collection</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation -->
+  <header id="site-navbar" class="morb-navbar">
+    <div class="morb-container">
+      <div class="morb-navbar__inner">
+        <!-- Mobile Menu Trigger -->
+        <div class="morb-navbar__mobile-trigger">
+          <button
+            type="button"
+            id="mobile-menu-open"
+            class="morb-icon-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Left Desktop Navigation: Home, Shop, Collections -->
+        <nav aria-label="Main Navigation" class="morb-navbar__nav morb-navbar__nav--left">
+          <a href="#top" class="morb-nav-link is-active">Home</a>
+
+          <!-- Shop Dropdown -->
+          <div class="morb-nav-dropdown" data-dropdown>
+            <button
+              type="button"
+              class="morb-nav-link"
+              data-dropdown-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="dropdown-shop"
+            >
+              <span>Shop</span>
+              <i data-lucide="chevron-down" class="morb-nav-link__chevron" aria-hidden="true"></i>
+            </button>
+
+            <div id="dropdown-shop" class="morb-dropdown-panel" role="region" aria-label="Shop Categories">
+              <div class="morb-dropdown-grid">
+                <div>
+                  <p class="morb-dropdown-heading">By Silhouette</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./shop.html" class="morb-dropdown-link">All Kurtis</a></li>
+                    <li><a href="./shop.html?category=everyday-grace" class="morb-dropdown-link">Everyday Grace Kurtis</a></li>
+                    <li><a href="./shop.html?category=festive-muse" class="morb-dropdown-link">Festive Muse Sets</a></li>
+                    <li><a href="./shop.html?category=the-classics" class="morb-dropdown-link">The Classics</a></li>
+                    <li><a href="./shop.html?category=pink-city-edit" class="morb-dropdown-link">Pink City Edit</a></li>
+                    <li><a href="#new-arrivals" class="morb-dropdown-link">New Arrivals</a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="morb-dropdown-heading">By Craft</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./shop.html?category=pink-city-edit" class="morb-dropdown-link">Hand-Block Sanganeri</a></li>
+                    <li><a href="./shop.html?category=festive-muse" class="morb-dropdown-link">Gota Patti &amp; Zari</a></li>
+                    <li><a href="./shop.html?category=everyday-grace" class="morb-dropdown-link">Cotton Mulmul</a></li>
+                    <li><a href="#signature-collection" class="morb-dropdown-link">Chanderi Atelier</a></li>
+                  </ul>
+                </div>
+
+                <div class="morb-dropdown-feature">
+                  <p class="text-overline text-overline--gold mb-2">New Season</p>
+                  <p class="font-serif text-xl text-ink leading-snug mb-3">
+                    Jaipur Mulmul &amp; Chanderi Edits
+                  </p>
+                  <p class="text-xs text-ink/70 leading-relaxed mb-4">
+                    Breathable handwoven silhouettes dyed in warm ivory and rosewater.
+                  </p>
+                  <a href="#new-arrivals" class="btn-link">
+                    <span>Shop New Arrivals</span>
+                    <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collections Dropdown -->
+          <div class="morb-nav-dropdown" data-dropdown>
+            <button
+              type="button"
+              class="morb-nav-link"
+              data-dropdown-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="dropdown-collections"
+            >
+              <span>Collections</span>
+              <i data-lucide="chevron-down" class="morb-nav-link__chevron" aria-hidden="true"></i>
+            </button>
+
+            <div id="dropdown-collections" class="morb-dropdown-panel" role="region" aria-label="Curated Collections">
+              <div class="morb-dropdown-grid">
+                <div>
+                  <p class="morb-dropdown-heading">Signature Edits</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./shop.html?category=everyday-grace" class="morb-dropdown-link">Everyday Grace</a></li>
+                    <li><a href="./shop.html?category=festive-muse" class="morb-dropdown-link">Festive Muse</a></li>
+                    <li><a href="./shop.html?category=the-classics" class="morb-dropdown-link">The Classics</a></li>
+                    <li><a href="./shop.html?category=pink-city-edit" class="morb-dropdown-link">Pink City Edit</a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="morb-dropdown-heading">Curated Stories</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="#signature-collection" class="morb-dropdown-link">Signature Collection</a></li>
+                    <li><a href="#jaipur-heritage" class="morb-dropdown-link">Jaipur Heritage</a></li>
+                    <li><a href="#instagram-gallery" class="morb-dropdown-link">Life in Morbaani</a></li>
+                  </ul>
+                </div>
+
+                <div class="morb-dropdown-feature">
+                  <p class="text-overline text-overline--gold mb-2">Atelier Lookbook</p>
+                  <p class="font-script text-2xl text-wine leading-none mb-2">Soul of the Pink City</p>
+                  <p class="text-xs text-ink/70 leading-relaxed mb-4">
+                    Editorial portraits inspired by Jaipur sandstone courtyards.
+                  </p>
+                  <a href="#collections" class="btn-link">
+                    <span>Explore Collections</span>
+                    <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Exact Horizontal Centre: Enlarged Original Morbaani Logo -->
+        <a href="#top" class="morb-brand-logo" aria-label="Morbaani Home">
+          <img
+            src="./assets/logo/morbaani-logo.png"
+            alt="Morbaani — Soul of the Pink City"
+          />
+        </a>
+
+        <!-- Right Zone: Our Story, Contact & Utility Icons -->
+        <div class="morb-navbar__right">
+          <nav aria-label="Brand &amp; Care Navigation" class="morb-navbar__nav morb-navbar__nav--right">
+            <a href="./about.html" class="morb-nav-link">Our Story</a>
+            <a href="./contact.html" class="morb-nav-link">Contact</a>
+          </nav>
+
+          <div class="morb-navbar__actions">
+            <button
+              type="button"
+              id="search-toggle"
+              class="morb-icon-btn"
+              aria-label="Search collections"
+              aria-expanded="false"
+              aria-controls="navbar-search-panel"
+            >
+              <i data-lucide="search" aria-hidden="true"></i>
+            </button>
+
+            <a
+              href="./account.html"
+              class="morb-icon-btn hidden sm:inline-flex"
+              aria-label="Account"
+            >
+              <i data-lucide="user" aria-hidden="true"></i>
+            </a>
+
+            <a
+              href="./wishlist.html"
+              class="morb-icon-btn"
+              aria-label="Wishlist"
+            >
+              <i data-lucide="heart" aria-hidden="true"></i>
+              <span class="morb-icon-badge" data-wishlist-count aria-hidden="true">0</span>
+            </a>
+
+            <a
+              href="./cart.html"
+              class="morb-icon-btn"
+              aria-label="Shopping Bag"
+            >
+              <i data-lucide="shopping-bag" aria-hidden="true"></i>
+              <span class="morb-icon-badge" data-bag-count aria-hidden="true">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Expandable Search Drawer -->
+    <div id="navbar-search-panel" class="morb-search-panel" aria-hidden="true">
+      <div class="morb-container">
+        <form id="navbar-search-form" class="morb-search-form" role="search">
+          <i data-lucide="search" class="w-4 h-4 text-gold shrink-0" aria-hidden="true"></i>
+          <label for="navbar-search-input" class="sr-only">Search Morbaani</label>
+          <input
+            id="navbar-search-input"
+            type="search"
+            class="morb-search-input"
+            placeholder="Search kurtis, Chanderi sets, Sanganeri prints..."
+          />
+          <button type="submit" class="btn btn--primary btn--sm">Search</button>
+          <button
+            type="button"
+            id="search-close"
+            class="morb-icon-btn"
+            aria-label="Close search"
+          >
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Backdrop & Panel -->
+  <div id="mobile-drawer-backdrop" class="morb-drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    id="mobile-drawer"
+    class="morb-mobile-drawer"
+    aria-label="Mobile Navigation"
+    aria-hidden="true"
+  >
+    <div class="morb-mobile-drawer__header">
+      <a href="#top" class="morb-brand-logo" aria-label="Morbaani Home">
+        <img src="./assets/logo/morbaani-logo.png" alt="Morbaani" />
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="morb-icon-btn"
+        aria-label="Close navigation menu"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="morb-mobile-drawer__body">
+      <ul class="morb-mobile-list">
+        <li class="morb-mobile-item">
+          <a href="#top" class="morb-mobile-link">Home</a>
+        </li>
+
+        <li class="morb-mobile-item">
+          <button
+            type="button"
+            class="morb-mobile-accordion-btn"
+            data-mobile-accordion
+            aria-expanded="false"
+            aria-controls="mobile-submenu-shop"
+          >
+            <span>Shop</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="mobile-submenu-shop" class="morb-mobile-submenu">
+            <a href="./shop.html">All Kurtis</a>
+            <a href="./shop.html?category=everyday-grace">Everyday Grace</a>
+            <a href="./shop.html?category=festive-muse">Festive Muse</a>
+            <a href="./shop.html?category=the-classics">The Classics</a>
+            <a href="./shop.html?category=pink-city-edit">Pink City Edit</a>
+            <a href="#new-arrivals">New Arrivals</a>
+          </div>
+        </li>
+
+        <li class="morb-mobile-item">
+          <button
+            type="button"
+            class="morb-mobile-accordion-btn"
+            data-mobile-accordion
+            aria-expanded="false"
+            aria-controls="mobile-submenu-collections"
+          >
+            <span>Collections</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="mobile-submenu-collections" class="morb-mobile-submenu">
+            <a href="./shop.html?category=everyday-grace">Everyday Grace</a>
+            <a href="./shop.html?category=festive-muse">Festive Muse</a>
+            <a href="./shop.html?category=the-classics">The Classics</a>
+            <a href="./shop.html?category=pink-city-edit">Pink City Edit</a>
+            <a href="#signature-collection">Signature Collection</a>
+          </div>
+        </li>
+
+        <li class="morb-mobile-item">
+          <a href="./about.html" class="morb-mobile-link">Our Story</a>
+        </li>
+
+        <li class="morb-mobile-item">
+          <a href="./contact.html" class="morb-mobile-link">Contact</a>
+        </li>
+      </ul>
+
+      <div class="mt-8 space-y-3">
+        <a href="./account.html" class="flex items-center gap-3 text-sm text-ink no-underline py-1.5">
+          <i data-lucide="user" class="w-4 h-4 text-wine" aria-hidden="true"></i>
+          <span>My Account</span>
+        </a>
+        <a href="./wishlist.html" class="flex items-center gap-3 text-sm text-ink no-underline py-1.5">
+          <i data-lucide="heart" class="w-4 h-4 text-wine" aria-hidden="true"></i>
+          <span id="mobile-wishlist-label">Wishlist (0)</span>
+        </a>
+        <a href="./cart.html" class="flex items-center gap-3 text-sm text-ink no-underline py-1.5">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-wine" aria-hidden="true"></i>
+          <span id="mobile-bag-label">Shopping Bag (0)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="morb-mobile-drawer__footer flex items-center justify-between">
+      <span class="font-script text-2xl text-wine">Soul of the Pink City</span>
+      <span class="text-[0.65rem] uppercase tracking-editorial text-ink/60">Jaipur</span>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Homepage Editorial Hero Section -->
+    <section id="hero" class="morb-hero" aria-label="Morbaani Campaign Hero">
+      <!-- Jaipur Blush Architectural Accent Plane -->
+      <div class="morb-hero__blush-plane" aria-hidden="true"></div>
+
+      <div class="morb-container">
+        <div class="morb-hero__grid">
+          <!-- Left Column: Editorial Typography & Campaign Story -->
+          <div class="morb-hero__copy">
+            <p class="morb-hero__eyebrow" data-hero-stagger="1">
+              <span class="morb-hero__feather-mark" aria-hidden="true">
+                <!-- Subtle Feather-Inspired Brand Detail -->
+                <svg width="26" height="16" viewBox="0 0 26 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 13.5C7.5 11.2 15.5 7.4 23.5 2.5" stroke="#B99A68" stroke-width="1" stroke-linecap="round" />
+                  <path d="M6.5 11.8C7.8 7.5 11.4 4.2 16.5 3.1C19.4 2.5 22 2.4 23.5 2.5C21.8 5.2 18.8 8.3 14.8 10.2C11.6 11.7 8.8 12.1 6.5 11.8Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+                  <path d="M12.5 8.1L14.2 5.4M16.2 6.2L17.6 4.1" stroke="#B99A68" stroke-width="0.9" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span>Jaipur Atelier &middot; Campaign 2026</span>
+            </p>
+
+            <p class="morb-hero__script" data-hero-stagger="2">
+              A little Jaipur in every thread.
+            </p>
+
+            <h1 class="morb-hero__headline" data-hero-stagger="3">
+              Rooted in Jaipur.<br />
+              <em>Styled for Today.</em>
+            </h1>
+
+            <p class="morb-hero__description" data-hero-stagger="4">
+              Discover timeless Indian silhouettes, delicate prints and effortless everyday elegance.
+            </p>
+
+            <div class="morb-hero__actions" data-hero-stagger="5">
+              <a
+                href="#collections"
+                data-nav-action="Explore Collection"
+                class="btn btn--primary btn--lg"
+              >
+                <span>Explore Collection</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#our-story"
+                data-nav-action="Our Story"
+                class="btn btn--outline-wine btn--lg"
+              >
+                <span>Our Story</span>
+              </a>
+            </div>
+
+            <div class="morb-hero__meta" data-hero-stagger="5">
+              <div class="morb-hero__meta-item">
+                <span class="morb-hero__meta-label">Craft</span>
+                <span class="morb-hero__meta-value">Hand-Block Mulmul</span>
+              </div>
+              <div class="morb-hero__meta-item">
+                <span class="morb-hero__meta-label">Origin</span>
+                <span class="morb-hero__meta-value">Pink City, Jaipur</span>
+              </div>
+              <div class="morb-hero__meta-item">
+                <span class="morb-hero__meta-label">Detailing</span>
+                <span class="morb-hero__meta-value">Antique Zari Trim</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Magazine-Inspired Fashion Photograph Composition -->
+          <div class="morb-hero__stage">
+            <!-- Subtle Jaipur Jharokha Arch Watermark -->
+            <svg
+              class="morb-hero__arch-ornament"
+              width="124"
+              height="164"
+              viewBox="0 0 124 164"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 162V64C12 36.3858 34.3858 14 62 14C89.6142 14 112 36.3858 112 64V162"
+                stroke="currentColor"
+                stroke-width="1"
+              />
+              <path
+                d="M62 2L66 8L62 14L58 8L62 2Z"
+                stroke="currentColor"
+                stroke-width="1"
+              />
+            </svg>
+
+            <!-- Offset Antique Gold Hairline Frame -->
+            <div class="morb-hero__gold-outline" aria-hidden="true"></div>
+
+            <!-- Main High-Resolution Fashion Editorial Portrait -->
+            <figure class="morb-hero__image-wrap">
+              <img
+                src="./assets/images/hero-jaipur-editorial.jpg"
+                alt="Indian model in a pastel blush-pink and ivory floral hand-block printed Morbaani kurti standing in a sunlit Jaipur heritage courtyard"
+                class="morb-hero__image"
+              />
+            </figure>
+
+            <!-- Overlapping Editorial Campaign Plate -->
+            <aside class="morb-hero__plate" aria-label="Featured Garment Details">
+              <div class="morb-hero__plate-top">
+                <span class="morb-hero__plate-tag">Edit 01 &middot; Gulabi Bagh</span>
+                <svg width="18" height="12" viewBox="0 0 26 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M2 13.5C7.5 11.2 15.5 7.4 23.5 2.5" stroke="#B99A68" stroke-width="1.1" stroke-linecap="round" />
+                  <path d="M6.5 11.8C7.8 7.5 11.4 4.2 16.5 3.1C19.4 2.5 22 2.4 23.5 2.5C21.8 5.2 18.8 8.3 14.8 10.2C11.6 11.7 8.8 12.1 6.5 11.8Z" stroke="#78364A" stroke-width="1.1" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <p class="morb-hero__plate-title">Rosewater Floral Kurti</p>
+              <p class="morb-hero__plate-sub">Cotton mulmul &amp; antique zari neckline</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Brand Introduction -->
+    <section id="our-story" class="morb-story-section" aria-label="Brand Introduction">
+      <!-- Vertical Gold Thread Connector from Hero -->
+      <div class="morb-thread-connector" aria-hidden="true">
+        <span class="morb-thread-connector__line"></span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 1L11.5 8L8 15L4.5 8L8 1Z" stroke="currentColor" stroke-width="1" />
+          <circle cx="8" cy="8" r="1.2" fill="currentColor" />
+        </svg>
+      </div>
+
+      <div class="morb-container">
+        <div class="morb-story-grid">
+          <!-- Left: Editorial Fashion Photography -->
+          <div class="morb-story-visual">
+            <!-- Subtle Traditional Jaipur Jaali Pattern Accent -->
+            <svg
+              class="morb-jaali-watermark"
+              width="160"
+              height="160"
+              viewBox="0 0 160 160"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <pattern id="morb-jaali-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M20 2L38 20L20 38L2 20L20 2Z" stroke="currentColor" stroke-width="0.9" />
+                <circle cx="20" cy="20" r="5" stroke="currentColor" stroke-width="0.8" />
+                <path d="M0 20H8M32 20H40M20 0V8M20 32V40" stroke="currentColor" stroke-width="0.8" />
+              </pattern>
+              <rect width="160" height="160" fill="url(#morb-jaali-pattern)" />
+            </svg>
+
+            <figure class="morb-frame morb-frame--atelier aspect-editorial-tall morb-story-visual__frame" data-reveal-image>
+              <img
+                src="./assets/images/brand-intro-craft.jpg"
+                alt="Indian woman wearing a warm ivory handwoven Chanderi Morbaani kurti with dusty-rose dupatta in a sunlit Jaipur haveli doorway"
+              />
+            </figure>
+
+            <div class="morb-story-caption-bar" data-reveal>
+              <span class="text-overline text-overline--gold">01 &middot; Atelier Craft</span>
+              <span class="font-serif italic text-sm text-ink/70">Chanderi &amp; Hand-Block Mulmul</span>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Brand Introduction Copy -->
+          <div class="morb-story-copy" data-reveal>
+            <p class="text-overline mb-4">01 / Brand Philosophy</p>
+
+            <h2 class="morb-editorial-heading">
+              More Than Fashion.<br />
+              <em>A Feeling.</em>
+            </h2>
+
+            <!-- Delicate Gold Decorative Separator -->
+            <div class="morb-gold-ornament" aria-hidden="true">
+              <span class="morb-gold-ornament__line"></span>
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 1L13 6L9 11L5 6L9 1Z" stroke="currentColor" stroke-width="1" />
+                <circle cx="9" cy="6" r="1.2" fill="currentColor" />
+              </svg>
+              <span class="morb-gold-ornament__line morb-gold-ornament__line--short"></span>
+            </div>
+
+            <p class="text-editorial text-editorial--lg mb-6">
+              Born from the artistic spirit of Jaipur, Morbaani celebrates the beauty of Indian craftsmanship
+              through contemporary ethnic wear.
+            </p>
+
+            <p class="text-editorial mb-8">
+              Each piece balances heirloom lightness with thoughtful modern tailoring—designed to feel
+              effortless from quiet sunlit mornings to intimate festive evenings.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-8 pt-2">
+              <a href="#jaipur-heritage" class="btn-link">
+                <span>Explore Our Jaipur Heritage</span>
+                <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <span class="font-script text-2xl text-wine/85">Slowly crafted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Narrative Gold Crest Bridge -->
+    <div class="morb-chapter-bridge">
+      <div class="morb-container">
+        <div class="morb-motif-divider" aria-hidden="true">
+          <span class="morb-motif-divider__emblem">
+            <svg width="44" height="18" viewBox="0 0 44 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 1L27 9L22 17L17 9L22 1Z" stroke="currentColor" stroke-width="1" />
+              <path d="M10 9L13.5 5.5L17 9L13.5 12.5L10 9Z" stroke="currentColor" stroke-width="1" />
+              <path d="M27 9L30.5 5.5L34 9L30.5 12.5L27 9Z" stroke="currentColor" stroke-width="1" />
+              <circle cx="22" cy="9" r="1.5" fill="currentColor" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Jaipur Heritage -->
+    <section id="jaipur-heritage" class="morb-heritage-section" aria-label="Jaipur Heritage">
+      <div class="morb-container">
+        <div class="morb-heritage-grid">
+          <!-- Left: Jaipur Heritage Story & CTA -->
+          <div class="morb-heritage-copy" data-reveal>
+            <p class="text-overline mb-3">02 / Soul of the Pink City</p>
+            <p class="text-script-accent mb-3">Where sandstone meets silk.</p>
+
+            <h2 class="morb-editorial-heading">
+              An Inspiration<br />
+              <em>Called Jaipur.</em>
+            </h2>
+
+            <!-- Delicate Gold Decorative Separator -->
+            <div class="morb-gold-ornament" aria-hidden="true">
+              <span class="morb-gold-ornament__line"></span>
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 1L13 6L9 11L5 6L9 1Z" stroke="currentColor" stroke-width="1" />
+                <circle cx="9" cy="6" r="1.2" fill="currentColor" />
+              </svg>
+              <span class="morb-gold-ornament__line morb-gold-ornament__line--short"></span>
+            </div>
+
+            <p class="text-editorial text-editorial--lg">
+              From the delicate beauty of traditional craftsmanship to the timeless charm of the Pink City,
+              every Morbaani collection carries a little piece of Jaipur.
+            </p>
+
+            <div class="morb-heritage-pillars">
+              <span>Hawa Mahal Jharokhas</span>
+              <span class="morb-heritage-pillars__dot" aria-hidden="true">&diams;</span>
+              <span>Sanganeri Block Prints</span>
+              <span class="morb-heritage-pillars__dot" aria-hidden="true">&diams;</span>
+              <span>Pink Sandstone Hues</span>
+            </div>
+
+            <a
+              href="./about.html"
+              class="btn btn--primary btn--lg"
+            >
+              <span>Discover Our Story</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Right: Hawa Mahal Architectural Portrait Composition -->
+          <div class="morb-heritage-visual">
+            <div class="morb-heritage-visual__blush-mat" aria-hidden="true"></div>
+
+            <figure class="morb-frame--jharokha aspect-editorial-tall morb-heritage-visual__arch" data-reveal-image>
+              <div class="morb-frame__inner">
+                <img
+                  src="./assets/images/jaipur-heritage-hawa-mahal.jpg"
+                  alt="Hawa Mahal pink sandstone facade and carved jharokha lattice windows in Jaipur bathed in warm morning sunlight"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </figure>
+
+            <div class="morb-heritage-visual__tag" data-reveal>
+              <p class="text-[0.625rem] uppercase tracking-atelier text-gold mb-1">Heritage Muse</p>
+              <p class="font-serif text-lg text-ink leading-tight">Hawa Mahal &middot; Jaipur</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Shop by Collection -->
+    <section id="collections" class="morb-collections-section" aria-label="Shop by Collection">
+      <div class="morb-container">
+        <!-- Editorial Split Section Header -->
+        <header class="morb-collections-header" data-reveal>
+          <div>
+            <p class="text-overline mb-3">03 / Shop by Collection</p>
+            <h2 class="morb-editorial-heading">
+              Find Your Kind of <em>Elegance</em>
+            </h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <p class="text-editorial">
+              Discover pieces made for every mood, moment and memory.
+            </p>
+            <a href="./shop.html" class="btn-link shrink-0">
+              <span>View All</span>
+              <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Asymmetric Two-Column Staggered Magazine Grid -->
+        <div class="morb-collections-grid">
+          <!-- Left Column: Everyday Grace (Tall) + The Classics (Wide) -->
+          <div class="morb-collections-col">
+            <a
+              href="./shop.html?category=everyday-grace"
+              class="morb-collection-card"
+              data-reveal
+            >
+              <figure class="morb-collection-media morb-collection-media--tall" data-reveal-image>
+                <img
+                  src="./assets/images/collection-everyday-grace.jpg"
+                  alt="Everyday Grace collection featuring breathable everyday cotton kurtis"
+                />
+              </figure>
+              <div class="morb-collection-body">
+                <div class="morb-collection-meta">
+                  <span class="morb-collection-index">01</span>
+                  <span class="morb-collection-tag">Breathable Cotton</span>
+                </div>
+                <h3 class="morb-collection-title">Everyday Grace</h3>
+                <p class="morb-collection-desc">Everyday cotton kurtis.</p>
+                <span class="morb-collection-cta">
+                  <span>Explore Collection</span>
+                  <span class="morb-collection-cta__arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="./shop.html?category=the-classics"
+              class="morb-collection-card"
+              data-reveal
+            >
+              <figure class="morb-collection-media morb-collection-media--wide" data-reveal-image>
+                <img
+                  src="./assets/images/collection-the-classics.jpg"
+                  alt="The Classics collection featuring timeless ivory and gold everyday essentials"
+                />
+              </figure>
+              <div class="morb-collection-body">
+                <div class="morb-collection-meta">
+                  <span class="morb-collection-index">03</span>
+                  <span class="morb-collection-tag">Heirloom Essentials</span>
+                </div>
+                <h3 class="morb-collection-title">The Classics</h3>
+                <p class="morb-collection-desc">Timeless everyday essentials.</p>
+                <span class="morb-collection-cta">
+                  <span>Explore Collection</span>
+                  <span class="morb-collection-cta__arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Right Column (Staggered): Festive Muse (Wide) + Pink City Edit (Tall Signature) -->
+          <div class="morb-collections-col morb-collections-col--staggered">
+            <a
+              href="./shop.html?category=festive-muse"
+              class="morb-collection-card"
+              data-reveal
+            >
+              <figure class="morb-collection-media morb-collection-media--wide" data-reveal-image>
+                <img
+                  src="./assets/images/collection-festive-muse.jpg"
+                  alt="Festive Muse collection featuring elegant embroidered ethnic wear"
+                />
+              </figure>
+              <div class="morb-collection-body">
+                <div class="morb-collection-meta">
+                  <span class="morb-collection-index">02</span>
+                  <span class="morb-collection-tag">Zari &amp; Chanderi</span>
+                </div>
+                <h3 class="morb-collection-title">Festive Muse</h3>
+                <p class="morb-collection-desc">Elegant festive ethnic wear.</p>
+                <span class="morb-collection-cta">
+                  <span>Explore Collection</span>
+                  <span class="morb-collection-cta__arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="./shop.html?category=pink-city-edit"
+              class="morb-collection-card morb-collection-card--featured"
+              data-reveal
+            >
+              <figure class="morb-collection-media morb-collection-media--tall" data-reveal-image>
+                <img
+                  src="./assets/images/collection-pink-city-edit.jpg"
+                  alt="Pink City Edit featuring signature block prints inspired by Jaipur"
+                />
+              </figure>
+              <div class="morb-collection-body">
+                <div class="morb-collection-meta">
+                  <span class="morb-collection-index">04 &middot; SIGNATURE</span>
+                  <span class="font-script text-xl text-wine leading-none">Soul of the Pink City</span>
+                </div>
+                <h3 class="morb-collection-title">Pink City Edit</h3>
+                <p class="morb-collection-desc">Signature prints inspired by Jaipur.</p>
+                <span class="morb-collection-cta">
+                  <span>Explore Collection</span>
+                  <span class="morb-collection-cta__arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: New Arrivals -->
+    <section id="new-arrivals" class="morb-arrivals-section" aria-label="New Arrivals">
+      <div class="morb-container">
+        <header class="morb-arrivals-header" data-reveal>
+          <div>
+            <p class="text-overline mb-3">04 / New Arrivals</p>
+            <h2 class="morb-editorial-heading mb-3">
+              Fresh from the <em>Collection</em>
+            </h2>
+            <p class="text-editorial">
+              Meet the pieces you&rsquo;ll keep coming back to.
+            </p>
+          </div>
+
+          <div class="morb-filter-tabs" role="tablist" aria-label="Filter New Arrivals by Category">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="morb-filter-tab is-active"
+              data-arrivals-tab="all"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="morb-filter-tab"
+              data-arrivals-tab="everyday"
+            >
+              Everyday
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="morb-filter-tab"
+              data-arrivals-tab="festive"
+            >
+              Festive
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="morb-filter-tab"
+              data-arrivals-tab="new-arrivals"
+            >
+              New Arrivals
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic 4-Column Editorial Product Grid (2-Column on Mobile) -->
+        <div id="new-arrivals-grid" class="morb-product-grid"></div>
+
+        <div class="mt-14 text-center" data-reveal>
+          <a href="./shop.html" class="btn btn--outline-wine btn--lg">
+            <span>View All Products</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Signature Collection -->
+    <section id="signature-collection" class="morb-signature-section" aria-label="Signature Collection">
+      <div class="morb-container">
+        <div class="morb-signature-grid">
+          <!-- Left: Large Wide Editorial Fashion Campaign Photography -->
+          <div class="morb-signature-visual">
+            <div class="morb-signature-visual__blush" aria-hidden="true"></div>
+
+            <figure class="morb-frame morb-frame--atelier morb-signature-visual__frame" data-reveal-image>
+              <img
+                src="./assets/images/signature-collection-editorial.jpg"
+                alt="Morbaani Signature Collection editorial portrait of an Indian model seated in a sunlit Jaipur palace courtyard wearing a dusty-rose Chanderi kurti with antique gold zari embroidery"
+              />
+            </figure>
+
+            <div class="morb-signature-caption" data-reveal>
+              <span class="text-overline text-overline--gold">05 &middot; Signature Archive</span>
+              <span class="font-serif italic text-sm text-ink/70">Chanderi Silk-Cotton &amp; Organza</span>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Copy & Explore Collection CTA -->
+          <div class="morb-signature-copy" data-reveal>
+            <p class="text-overline mb-3">05 / Signature Collection</p>
+            <p class="text-script-accent mb-3">Woven slowly for timeless wardrobes.</p>
+
+            <h2 class="morb-editorial-heading">
+              Elegance, Woven<br />
+              <em>in Every Thread.</em>
+            </h2>
+
+            <!-- Delicate Gold Decorative Separator -->
+            <div class="morb-gold-ornament" aria-hidden="true">
+              <span class="morb-gold-ornament__line"></span>
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 1L13 6L9 11L5 6L9 1Z" stroke="currentColor" stroke-width="1" />
+                <circle cx="9" cy="6" r="1.2" fill="currentColor" />
+              </svg>
+              <span class="morb-gold-ornament__line morb-gold-ornament__line--short"></span>
+            </div>
+
+            <p class="text-editorial text-editorial--lg">
+              Thoughtfully chosen silhouettes and beautiful prints that bring tradition into everyday style.
+            </p>
+
+            <div class="morb-signature-details">
+              <div>
+                <span class="morb-signature-details__label">Weave</span>
+                <span class="morb-signature-details__value">Chanderi &amp; Mulmul</span>
+              </div>
+              <div>
+                <span class="morb-signature-details__label">Craftsmanship</span>
+                <span class="morb-signature-details__value">Hand-Finished Zari</span>
+              </div>
+            </div>
+
+            <a
+              href="./shop.html?category=pink-city-edit"
+              class="btn btn--primary btn--lg"
+            >
+              <span>Explore Collection</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Why Morbaani (Editorial Ledger Layout) -->
+    <section id="why-morbaani" class="morb-why-section" aria-label="Why Morbaani">
+      <div class="morb-container">
+        <div class="morb-why-grid">
+          <!-- Left Anchored Editorial Intro -->
+          <div class="morb-why-intro" data-reveal>
+            <p class="text-overline mb-3">06 / The Morbaani Promise</p>
+            <h2 class="morb-editorial-heading mb-4">
+              Why <em>Morbaani</em>
+            </h2>
+            <p class="text-script-accent mb-5">Crafted with soul, worn with ease.</p>
+            <p class="text-editorial">
+              Four quiet commitments woven into every silhouette—honouring Jaipur&rsquo;s artistry while
+              fitting effortlessly into contemporary life.
+            </p>
+
+            <div class="morb-why-crest" aria-hidden="true">
+              <svg width="26" height="16" viewBox="0 0 26 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 13.5C7.5 11.2 15.5 7.4 23.5 2.5" stroke="#B99A68" stroke-width="1" stroke-linecap="round" />
+                <path d="M6.5 11.8C7.8 7.5 11.4 4.2 16.5 3.1C19.4 2.5 22 2.4 23.5 2.5C21.8 5.2 18.8 8.3 14.8 10.2C11.6 11.7 8.8 12.1 6.5 11.8Z" stroke="#78364A" stroke-width="1" stroke-linejoin="round" />
+              </svg>
+              <span class="text-[0.65rem] uppercase tracking-atelier text-ink/60">Jaipur Atelier</span>
+            </div>
+          </div>
+
+          <!-- Right Editorial Feature Ledger (Subtle Hairline Rows, Zero Card Boxes) -->
+          <div class="morb-why-list">
+            <article class="morb-why-row" data-reveal>
+              <span class="morb-why-num">01</span>
+              <span class="morb-why-icon" aria-hidden="true">
+                <i data-lucide="landmark"></i>
+              </span>
+              <div>
+                <h3 class="morb-why-title">Jaipur Inspired Designs.</h3>
+                <p class="morb-why-desc">
+                  Motifs drawn from Hawa Mahal jharokhas, rose sandstone courtyards, and Sanganeri woodblocks.
+                </p>
+              </div>
+            </article>
+
+            <article class="morb-why-row" data-reveal>
+              <span class="morb-why-num">02</span>
+              <span class="morb-why-icon" aria-hidden="true">
+                <i data-lucide="feather"></i>
+              </span>
+              <div>
+                <h3 class="morb-why-title">Thoughtfully Selected Fabrics.</h3>
+                <p class="morb-why-desc">
+                  Breathable cotton mulmul, handwoven Chanderi, and soft natural drapes tailored for Indian weather.
+                </p>
+              </div>
+            </article>
+
+            <article class="morb-why-row" data-reveal>
+              <span class="morb-why-num">03</span>
+              <span class="morb-why-icon" aria-hidden="true">
+                <i data-lucide="sun"></i>
+              </span>
+              <div>
+                <h3 class="morb-why-title">Everyday Indian Elegance.</h3>
+                <p class="morb-why-desc">
+                  Graceful silhouettes designed to move effortlessly from sunlit mornings to intimate evening gatherings.
+                </p>
+              </div>
+            </article>
+
+            <article class="morb-why-row" data-reveal>
+              <span class="morb-why-num">04</span>
+              <span class="morb-why-icon" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+              </span>
+              <div>
+                <h3 class="morb-why-title">Made for Modern Women.</h3>
+                <p class="morb-why-desc">
+                  Clean contemporary cuts, thoughtful comfort, and refined details crafted around how you live today.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Customer Love (Editorial Testimonial Slider — Demo Content) -->
+    <section id="customer-love" class="morb-reviews-section" aria-label="Customer Love">
+      <div class="morb-container">
+        <header class="morb-reviews-header" data-reveal>
+          <div>
+            <p class="text-overline mb-3">07 / Customer Love</p>
+            <h2 class="morb-editorial-heading">
+              Kind Words, <em>Beautiful Stories.</em>
+            </h2>
+          </div>
+
+          <span class="morb-demo-note" aria-label="Illustrative demo testimonials">
+            <span class="w-1.5 h-1.5 bg-gold inline-block" aria-hidden="true"></span>
+            Sample Reviews &middot; Demo Preview
+          </span>
+        </header>
+
+        <div class="morb-review-stage" data-reveal>
+          <div id="testimonial-slide" class="morb-review-slide" aria-live="polite">
+            <div class="morb-review-top">
+              <div id="testimonial-stars" class="morb-review-stars" aria-label="5 out of 5 stars"></div>
+              <span id="testimonial-edition" class="morb-review-edition">Gulabi Bagh Chanderi Kurti</span>
+            </div>
+
+            <div class="morb-review-quote-wrap">
+              <span class="morb-review-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote id="testimonial-quote" class="morb-review-quote">
+                The mulmul feels weightless even in warm afternoon sun, and the blush floral block print has a quiet, heirloom grace I rarely find online.
+              </blockquote>
+            </div>
+
+            <div class="morb-review-footer">
+              <div>
+                <p id="testimonial-author" class="morb-review-author">Ananya Sharma</p>
+                <p id="testimonial-meta" class="morb-review-location">Jaipur &middot; Sample Demo Review</p>
+              </div>
+
+              <div class="morb-review-controls">
+                <span id="testimonial-counter" class="text-xs tracking-editorial text-ink/60">01 / 04</span>
+
+                <div class="morb-review-dashes" role="tablist" aria-label="Select testimonial">
+                  <button type="button" class="morb-review-dash is-active" data-review-dash="0" aria-label="Show review 1" aria-current="true"></button>
+                  <button type="button" class="morb-review-dash" data-review-dash="1" aria-label="Show review 2" aria-current="false"></button>
+                  <button type="button" class="morb-review-dash" data-review-dash="2" aria-label="Show review 3" aria-current="false"></button>
+                  <button type="button" class="morb-review-dash" data-review-dash="3" aria-label="Show review 4" aria-current="false"></button>
+                </div>
+
+                <div class="morb-review-arrows">
+                  <button
+                    type="button"
+                    id="testimonial-prev"
+                    class="morb-review-arrow"
+                    aria-label="Previous testimonial"
+                  >
+                    <i data-lucide="arrow-left" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    type="button"
+                    id="testimonial-next"
+                    class="morb-review-arrow"
+                    aria-label="Next testimonial"
+                  >
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Instagram Gallery — Life in Morbaani -->
+    <section id="instagram-gallery" class="morb-insta-section" aria-label="Life in Morbaani Instagram Gallery">
+      <div class="morb-container">
+        <header class="morb-insta-header" data-reveal>
+          <div>
+            <p class="text-overline mb-3">08 / Community &amp; Style</p>
+            <h2 class="morb-editorial-heading mb-3">
+              Life in <em>Morbaani.</em>
+            </h2>
+            <p class="text-editorial">
+              See how our community styles their favourite pieces.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5">
+            <span class="text-xs uppercase tracking-editorial text-ink/70">@morbaani.jaipur</span>
+            <a
+              href="#instagram-feed"
+              data-nav-action="Follow @morbaani.jaipur on Instagram"
+              class="btn btn--outline-wine"
+            >
+              <i data-lucide="instagram" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Follow Us</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="morb-insta-grid" data-reveal>
+          <a
+            href="#instagram-post-1"
+            data-nav-action="@morbaani.jaipur — Morning Chai in Gulabi"
+            class="morb-insta-tile"
+          >
+            <img
+              src="./assets/images/instagram/ig-01.jpg"
+              alt="Woman sipping chai on a sunlit Jaipur sandstone terrace in a blush embroidered cotton kurti"
+              loading="lazy"
+            />
+            <div class="morb-insta-overlay">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <span class="morb-insta-caption">Morning Chai in Gulabi</span>
+            </div>
+          </a>
+
+          <a
+            href="#instagram-post-2"
+            data-nav-action="@morbaani.jaipur — Sanganeri Block Craft"
+            class="morb-insta-tile"
+          >
+            <img
+              src="./assets/images/instagram/ig-02.jpg"
+              alt="Editorial flatlay of a hand-block floral kurti with antique gold jhumkas, brass bangles, and wooden block"
+              loading="lazy"
+            />
+            <div class="morb-insta-overlay">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <span class="morb-insta-caption">Sanganeri Block Craft</span>
+            </div>
+          </a>
+
+          <a
+            href="#instagram-post-3"
+            data-nav-action="@morbaani.jaipur — Sandstone Archways"
+            class="morb-insta-tile"
+          >
+            <img
+              src="./assets/images/instagram/ig-03.jpg"
+              alt="Woman walking through a pink sandstone Jaipur archway in a dusty-rose Anarkali kurti and ivory dupatta"
+              loading="lazy"
+            />
+            <div class="morb-insta-overlay">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <span class="morb-insta-caption">Sandstone Archways</span>
+            </div>
+          </a>
+
+          <a
+            href="#instagram-post-4"
+            data-nav-action="@morbaani.jaipur — Chanderi & Zari Details"
+            class="morb-insta-tile"
+          >
+            <img
+              src="./assets/images/instagram/ig-04.jpg"
+              alt="Close-up detail of hands adjusting a blush-pink Chanderi zari dupatta over an ivory linen kurti"
+              loading="lazy"
+            />
+            <div class="morb-insta-overlay">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <span class="morb-insta-caption">Chanderi &amp; Zari Details</span>
+            </div>
+          </a>
+
+          <a
+            href="#instagram-post-5"
+            data-nav-action="@morbaani.jaipur — Sunlit Courtyard Lace"
+            class="morb-insta-tile"
+          >
+            <img
+              src="./assets/images/instagram/ig-05.jpg"
+              alt="Editorial portrait showcasing delicate ivory and blush floral embroidery under soft outdoor daylight"
+              loading="lazy"
+            />
+            <div class="morb-insta-overlay">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <span class="morb-insta-caption">Sunlit Courtyard Lace</span>
+            </div>
+          </a>
+
+          <a
+            href="#instagram-post-6"
+            data-nav-action="@morbaani.jaipur — Festive Archways"
+            class="morb-insta-tile"
+          >
+            <img
+              src="./assets/images/instagram/ig-06.jpg"
+              alt="Festive gold embroidered silhouette framed beneath a heritage crimson-wine Rajasthani arch"
+              loading="lazy"
+            />
+            <div class="morb-insta-overlay">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+              <span class="morb-insta-caption">Festive Archways</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Newsletter -->
+    <section id="newsletter" class="morb-newsletter-section" aria-label="Newsletter Subscription">
+      <div class="morb-container">
+        <div class="morb-newsletter-box" data-reveal>
+          <div class="morb-newsletter-ornament" aria-hidden="true">
+            <svg width="48" height="16" viewBox="0 0 48 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 1L29 8L24 15L19 8L24 1Z" stroke="currentColor" stroke-width="1" />
+              <path d="M2 8H15M33 8H46" stroke="currentColor" stroke-width="1" />
+              <circle cx="24" cy="8" r="1.3" fill="currentColor" />
+            </svg>
+          </div>
+
+          <p class="text-[0.6875rem] uppercase tracking-atelier text-gold mb-3">09 / Letters from Jaipur</p>
+          <h2 class="morb-newsletter-heading">
+            A Little Love <em>from Jaipur.</em>
+          </h2>
+          <p class="morb-newsletter-desc">
+            Join our world of beautiful prints, new collections and timeless Indian style.
+          </p>
+
+          <form id="newsletter-form" class="morb-newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              class="morb-newsletter-input"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="morb-newsletter-btn">Subscribe</button>
+          </form>
+
+          <div id="newsletter-feedback" class="morb-newsletter-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 10: Luxury Multi-Column Footer -->
+  <footer id="site-footer" class="morb-footer">
+    <div class="morb-container morb-footer__main">
+      <div class="morb-motif-divider morb-footer__ornament" aria-hidden="true">
+        <span class="morb-motif-divider__emblem">
+          <svg width="48" height="18" viewBox="0 0 48 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 1L29 9L24 17L19 9L24 1Z" stroke="currentColor" stroke-width="1" />
+            <path d="M12 9L15.5 5.5L19 9L15.5 12.5L12 9Z" stroke="currentColor" stroke-width="1" />
+            <path d="M29 9L32.5 5.5L36 9L32.5 12.5L29 9Z" stroke="currentColor" stroke-width="1" />
+            <circle cx="24" cy="9" r="1.4" fill="currentColor" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="morb-footer-grid">
+        <div class="morb-footer-brand">
+          <a href="#top" class="morb-footer-logo" aria-label="Morbaani Back to Top">
+            <img src="./assets/logo/morbaani-logo.png" alt="Morbaani — Soul of the Pink City" />
+          </a>
+          <p class="morb-footer-tagline">Soul of the Pink City</p>
+          <p class="morb-footer-note">
+            Thoughtfully crafted Jaipur-inspired kurtis in breathable mulmul, handwoven Chanderi, and delicate block prints.
+          </p>
+          <div class="morb-footer-socials" aria-label="Social Media">
+            <a href="#instagram-gallery" class="morb-social-link" aria-label="Morbaani on Instagram">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#customer-love" class="morb-social-link" aria-label="Morbaani Community Stories">
+              <i data-lucide="facebook" aria-hidden="true"></i>
+            </a>
+            <a href="#signature-collection" class="morb-social-link" aria-label="Morbaani Lookbook">
+              <i data-lucide="youtube" aria-hidden="true"></i>
+            </a>
+            <a href="./contact.html" class="morb-social-link" aria-label="Email Morbaani Atelier">
+              <i data-lucide="mail" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Shop</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./shop.html" class="morb-footer-link">All Kurtis</a></li>
+            <li><a href="./shop.html?category=everyday-grace" class="morb-footer-link">Everyday Grace</a></li>
+            <li><a href="./shop.html?category=festive-muse" class="morb-footer-link">Festive Muse</a></li>
+            <li><a href="./shop.html?category=the-classics" class="morb-footer-link">The Classics</a></li>
+            <li><a href="./shop.html?category=pink-city-edit" class="morb-footer-link">Pink City Edit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Collections &amp; Story</h3>
+          <ul class="morb-footer-list">
+            <li><a href="#new-arrivals" class="morb-footer-link">New Arrivals</a></li>
+            <li><a href="#signature-collection" class="morb-footer-link">Signature Collection</a></li>
+            <li><a href="./about.html" class="morb-footer-link">About Us</a></li>
+            <li><a href="#jaipur-heritage" class="morb-footer-link">Jaipur Heritage</a></li>
+            <li><a href="#why-morbaani" class="morb-footer-link">Why Morbaani</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Customer Care</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./contact.html" class="morb-footer-link">Contact</a></li>
+            <li><a href="./info.html#faq" class="morb-footer-link">FAQ</a></li>
+            <li><a href="./info.html#shipping" class="morb-footer-link">Shipping Information</a></li>
+            <li><a href="./info.html#returns" class="morb-footer-link">Return Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Policies &amp; More</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./info.html#privacy" class="morb-footer-link">Privacy Policy</a></li>
+            <li><a href="./info.html#terms" class="morb-footer-link">Terms and Conditions</a></li>
+            <li><a href="#customer-love" class="morb-footer-link">Customer Love</a></li>
+            <li><a href="#instagram-gallery" class="morb-footer-link">Life in Morbaani</a></li>
+            <li><a href="./style-guide.html" class="morb-footer-link">Design System</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="morb-footer-bottom">
+      <div class="morb-container morb-footer-bottom__inner">
+        <span>&copy; 2026 MORBAANI &middot; Soul of the Pink City. All rights reserved.</span>
+        <span>Crafted with Jaipur heritage &middot; Minimal Luxury Ethnic Wear</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feedback Toast -->
+  <div id="sg-toast" class="sg-toast" role="status" aria-live="polite"></div>
+
+  <!-- Lucide Minimal Icons, Catalog Data & Main JS -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./js/products.js" defer></script>
+  <script src="./js/demo-store.js" defer></script>
+  <script src="./js/motion.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

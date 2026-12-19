@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg-primary, #FAF6F0);
+    color: var(--color-text-dark, #302A29);
+    font-family: var(--font-sans, "DM Sans", sans-serif);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: #F4E5E6;
+    color: #78364A;
+  }
+}

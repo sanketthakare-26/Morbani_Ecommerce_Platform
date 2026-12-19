@@ -1,0 +1,3876 @@
+/* ==========================================================================
+   MORBAANI — Soul of the Pink City
+   Visual Design System & Reusable Component Styles
+   Design Concept: Minimal Jaipur Luxury
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Colour Tokens
+     ------------------------------------------------------------------------ */
+  --color-bg-primary: #FAF6F0;      /* Warm Ivory — primary editorial canvas */
+  --color-bg-secondary: #F4E5E6;    /* Jaipur Blush — selective soft surface */
+  --color-rose-pink: #D98C9E;       /* Pink City Rose — delicate petal accent */
+  --color-heritage-wine: #78364A;   /* Heritage Wine — regal primary brand tone */
+  --color-antique-gold: #B99A68;    /* Antique Zari Gold — fine borders & motifs */
+  --color-text-dark: #302A29;       /* Warm Charcoal Ink — primary typography */
+  --color-white: #FFFFFF;           /* Crisp Cotton White — contrast surface */
+
+  /* Derived Neutral & Hairline Tones */
+  --color-text-muted: rgba(48, 42, 41, 0.72);
+  --color-text-subtle: rgba(48, 42, 41, 0.56);
+  --color-border-hairline: rgba(48, 42, 41, 0.14);
+  --color-border-strong: rgba(48, 42, 41, 0.28);
+  --color-border-gold: rgba(185, 154, 104, 0.5);
+  --color-border-wine: rgba(120, 54, 74, 0.28);
+  --color-wine-hover: #622A3B;
+  --color-ink-hover: #1E1A19;
+
+  /* ------------------------------------------------------------------------
+     2. Typography Tokens
+     ------------------------------------------------------------------------ */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Italianno", "Brush Script MT", cursive;
+
+  /* Fluid Editorial Scale */
+  --text-hero: clamp(2.75rem, 5.2vw, 4.75rem);
+  --text-h1: clamp(2.25rem, 3.8vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-h3: clamp(1.375rem, 2vw, 1.75rem);
+  --text-h4: 1.25rem;
+  --text-body-lg: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-caption: 0.8125rem;
+  --text-overline: 0.75rem;
+  --text-script: clamp(1.85rem, 3vw, 2.65rem);
+
+  --leading-display: 1.08;
+  --leading-heading: 1.2;
+  --leading-body: 1.72;
+  --tracking-tight: -0.015em;
+  --tracking-overline: 0.22em;
+  --tracking-button: 0.16em;
+
+  /* ------------------------------------------------------------------------
+     3. Spacing & Layout Tokens
+     ------------------------------------------------------------------------ */
+  --container-max: 1320px;
+  --container-narrow: 1040px;
+  --gutter: clamp(1.25rem, 4vw, 3.25rem);
+  --navbar-height: 9.25rem;
+
+  --space-xs: 0.5rem;     /* 8px */
+  --space-sm: 1rem;       /* 16px */
+  --space-md: 1.75rem;    /* 28px */
+  --space-lg: 3rem;       /* 48px */
+  --space-xl: 4.5rem;     /* 72px */
+
+  --space-section-sm: clamp(3.25rem, 5vw, 5rem);
+  --space-section-md: clamp(4.75rem, 7.5vw, 7rem);
+  --space-section-lg: clamp(6rem, 9.5vw, 9rem);
+
+  /* ------------------------------------------------------------------------
+     4. Borders, Shape & Motion
+     ------------------------------------------------------------------------ */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --radius-arch: 999px 999px 2px 2px;
+
+  --border-thin: 1px solid var(--color-border-hairline);
+  --border-gold: 1px solid var(--color-border-gold);
+  --border-wine: 1px solid var(--color-border-wine);
+
+  --transition-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 340ms;
+  --duration-slow: 600ms;
+}
+
+/* ==========================================================================
+   Layout & Section Primitives
+   ========================================================================== */
+
+.morb-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.morb-container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.morb-section {
+  padding-block: var(--space-section-md);
+}
+
+.morb-section--sm {
+  padding-block: var(--space-section-sm);
+}
+
+.morb-section--lg {
+  padding-block: var(--space-section-lg);
+}
+
+.morb-section--ivory {
+  background-color: var(--color-bg-primary);
+}
+
+.morb-section--blush {
+  background-color: var(--color-bg-secondary);
+}
+
+.morb-section--white {
+  background-color: var(--color-white);
+}
+
+.morb-section--wine {
+  background-color: var(--color-heritage-wine);
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Editorial Typography System
+   ========================================================================== */
+
+.heading-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-dark);
+}
+
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-dark);
+}
+
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+  color: var(--color-text-dark);
+}
+
+.heading-3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+  color: var(--color-text-dark);
+}
+
+.heading-4 {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  color: var(--color-text-dark);
+}
+
+.text-overline {
+  font-family: var(--font-sans);
+  font-size: var(--text-overline);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-overline);
+  color: var(--color-heritage-wine);
+}
+
+.text-overline--gold {
+  color: var(--color-antique-gold);
+}
+
+.text-script-accent {
+  font-family: var(--font-script);
+  font-size: var(--text-script);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-heritage-wine);
+}
+
+.text-editorial {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+.text-editorial--lg {
+  font-size: var(--text-body-lg);
+}
+
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-subtle);
+}
+
+/* ==========================================================================
+   Thin Borders, Separators & Jaipur Heritage Motifs
+   ========================================================================== */
+
+.morb-rule {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background-color: var(--color-border-hairline);
+}
+
+.morb-rule--gold {
+  background-color: var(--color-border-gold);
+}
+
+.morb-motif-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  width: 100%;
+}
+
+.morb-motif-divider::before,
+.morb-motif-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--color-border-gold);
+}
+
+.morb-motif-divider__emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-antique-gold);
+  flex-shrink: 0;
+}
+
+/* Minimal Architectural Card (no excessive border-radius or heavy shadows) */
+.morb-card {
+  background-color: var(--color-white);
+  border: var(--border-thin);
+  border-radius: var(--radius-subtle);
+  transition: border-color var(--duration-base) var(--transition-luxury);
+}
+
+.morb-card:hover {
+  border-color: var(--color-border-gold);
+}
+
+.morb-card--ivory {
+  background-color: var(--color-bg-primary);
+}
+
+/* ==========================================================================
+   Consistent Button System
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-button);
+  text-decoration: none;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-none);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--transition-luxury),
+    color var(--duration-base) var(--transition-luxury),
+    border-color var(--duration-base) var(--transition-luxury),
+    transform var(--duration-base) var(--transition-luxury),
+    box-shadow var(--duration-base) var(--transition-luxury);
+}
+
+.btn svg {
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:focus-visible {
+  outline: 1px solid var(--color-antique-gold);
+  outline-offset: 3px;
+}
+
+.btn--sm {
+  padding: 0.75rem 1.375rem;
+  font-size: 0.6875rem;
+}
+
+.btn--lg {
+  padding: 1.1875rem 2.5rem;
+  font-size: 0.8125rem;
+}
+
+/* Primary: Heritage Wine */
+.btn--primary {
+  background-color: var(--color-heritage-wine);
+  color: var(--color-white);
+  border-color: var(--color-heritage-wine);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-wine-hover);
+  border-color: var(--color-wine-hover);
+  box-shadow: 0 12px 24px -14px rgba(120, 54, 74, 0.48);
+}
+
+/* Secondary: Dark Charcoal Ink */
+.btn--secondary {
+  background-color: var(--color-text-dark);
+  color: var(--color-bg-primary);
+  border-color: var(--color-text-dark);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-ink-hover);
+  border-color: var(--color-ink-hover);
+  box-shadow: 0 12px 24px -14px rgba(48, 42, 41, 0.42);
+}
+
+/* Outline: Heritage Wine with Silky Curtain Fill */
+.btn--outline-wine {
+  background-color: transparent;
+  color: var(--color-heritage-wine);
+  border-color: var(--color-heritage-wine);
+}
+
+.btn--outline-wine::before,
+.btn--outline-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 380ms var(--transition-luxury);
+}
+
+.btn--outline-wine::before {
+  background-color: var(--color-heritage-wine);
+}
+
+.btn--outline-wine:hover,
+.btn--outline-wine:focus-visible {
+  color: var(--color-white);
+  box-shadow: 0 10px 22px -14px rgba(120, 54, 74, 0.36);
+}
+
+.btn--outline-wine:hover::before,
+.btn--outline-wine:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* Outline: Antique Gold with Silky Curtain Fill */
+.btn--outline-gold {
+  background-color: transparent;
+  color: var(--color-text-dark);
+  border-color: var(--color-antique-gold);
+}
+
+.btn--outline-gold::before {
+  background-color: var(--color-antique-gold);
+}
+
+.btn--outline-gold:hover,
+.btn--outline-gold:focus-visible {
+  color: var(--color-white);
+}
+
+.btn--outline-gold:hover::before,
+.btn--outline-gold:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* Delicate Rose Accent Button (sparingly used) */
+.btn--rose {
+  background-color: var(--color-rose-pink);
+  color: var(--color-white);
+  border-color: var(--color-rose-pink);
+}
+
+.btn--rose:hover {
+  background-color: var(--color-heritage-wine);
+  border-color: var(--color-heritage-wine);
+}
+
+/* Editorial Text Link with Sweep Underline */
+.btn-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-button);
+  color: var(--color-text-dark);
+  text-decoration: none;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(185, 154, 104, 0.45);
+  transition:
+    color var(--duration-base) var(--transition-luxury);
+}
+
+.btn-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background-color: var(--color-heritage-wine);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 380ms var(--transition-luxury);
+}
+
+.btn-link:hover,
+.btn-link:focus-visible {
+  color: var(--color-heritage-wine);
+}
+
+.btn-link:hover::after,
+.btn-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-link__arrow {
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.btn-link:hover .btn-link__arrow {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   Image Frames & Jaipur Architectural Compositions
+   ========================================================================== */
+
+.morb-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-thin);
+}
+
+.morb-frame img,
+.morb-frame__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--transition-luxury);
+}
+
+.morb-frame:hover img,
+.morb-frame:hover .morb-frame__media {
+  transform: scale(1.03);
+}
+
+/* Aspect Ratios for Editorial Photography */
+.aspect-editorial-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.aspect-editorial-tall {
+  aspect-ratio: 4 / 5;
+}
+
+.aspect-editorial-landscape {
+  aspect-ratio: 16 / 10;
+}
+
+.aspect-square-atelier {
+  aspect-ratio: 1 / 1;
+}
+
+/* Subtle Jaipur Jharokha Arch Frame */
+.morb-frame--jharokha {
+  border-radius: var(--radius-arch);
+  border: 1px solid var(--color-border-gold);
+  padding: 0.5rem;
+  background-color: var(--color-bg-primary);
+}
+
+.morb-frame--jharokha > .morb-frame__inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-arch);
+}
+
+/* Offset Hairline Gold Editorial Frame */
+.morb-frame--atelier {
+  position: relative;
+  border: 1px solid var(--color-border-hairline);
+}
+
+.morb-frame--atelier::after {
+  content: "";
+  position: absolute;
+  inset: 0.625rem;
+  border: 1px solid rgba(185, 154, 104, 0.55);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Style Guide Specific Utility Styles
+   ========================================================================== */
+
+.sg-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: var(--border-thin);
+}
+
+.sg-nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.sg-nav-link:hover,
+.sg-nav-link.is-active {
+  color: var(--color-heritage-wine);
+  border-bottom-color: var(--color-antique-gold);
+}
+
+.sg-swatch {
+  cursor: pointer;
+  transition: border-color var(--duration-base) var(--transition-luxury);
+}
+
+.sg-swatch:hover {
+  border-color: var(--color-antique-gold);
+}
+
+.sg-swatch__chip {
+  height: 8.5rem;
+  border-bottom: var(--border-thin);
+  position: relative;
+}
+
+.sg-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 60;
+  background-color: var(--color-text-dark);
+  color: var(--color-bg-primary);
+  border: 1px solid var(--color-antique-gold);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--transition-luxury),
+    transform var(--duration-base) var(--transition-luxury);
+}
+
+.sg-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Masked Line Reveal Helpers for Editorial Headings */
+.morb-line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.1em;
+  margin: -0.04em -0.06em -0.1em;
+}
+
+.morb-line-inner {
+  display: block;
+}
+
+/* Subtle Entrance Reveal */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-slow) var(--transition-luxury),
+    transform var(--duration-slow) var(--transition-luxury);
+}
+
+.js-ready:not(.has-gsap) [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.js-ready:not(.has-gsap) [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready.has-gsap [data-reveal],
+.js-ready.has-gsap [data-reveal-image] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready [data-reveal],
+  .js-ready [data-reveal-image],
+  .js-ready [data-reveal-image] img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .morb-frame img,
+  .morb-frame__media,
+  .btn,
+  .btn svg,
+  .btn::before,
+  .btn-link::after,
+  .btn-link__arrow,
+  .morb-nav-link::after,
+  .morb-footer-link::after,
+  .morb-dropdown-panel,
+  .morb-mobile-drawer,
+  .morb-cart-drawer,
+  .morb-modal-backdrop,
+  .morb-modal,
+  .morb-pdp-main img,
+  .morb-qv-thumb img {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Announcement Bar & Main Luxury Navigation
+   ========================================================================== */
+
+.morb-announcement {
+  background-color: var(--color-heritage-wine);
+  color: var(--color-bg-primary);
+  border-bottom: 1px solid rgba(185, 154, 104, 0.35);
+  padding-block: 0.5rem;
+  position: relative;
+  z-index: 51;
+}
+
+.morb-announcement__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.morb-announcement__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-bg-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-announcement__divider {
+  color: var(--color-antique-gold);
+  opacity: 0.9;
+}
+
+.morb-announcement__cta {
+  color: var(--color-white);
+  border-bottom: 1px solid rgba(185, 154, 104, 0.7);
+  padding-bottom: 1px;
+  transition:
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-announcement__link:hover .morb-announcement__cta {
+  color: var(--color-bg-secondary);
+  border-bottom-color: var(--color-bg-secondary);
+}
+
+/* Ultra-Transparent Sticky Luxury Navbar (Floating cleanly over Hero) */
+.morb-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(250, 246, 240, 0.05);
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    background-color var(--duration-base) var(--transition-luxury),
+    border-color var(--duration-base) var(--transition-luxury),
+    box-shadow var(--duration-base) var(--transition-luxury),
+    backdrop-filter var(--duration-base) var(--transition-luxury);
+}
+
+.morb-navbar.is-scrolled,
+.morb-navbar.is-search-open {
+  background-color: rgba(250, 246, 240, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(185, 154, 104, 0.28);
+  box-shadow: 0 6px 20px -16px rgba(48, 42, 41, 0.14);
+}
+
+.morb-navbar__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--navbar-height);
+  padding-block: 0.5rem;
+  gap: 1.5rem;
+}
+
+.morb-navbar__mobile-trigger {
+  display: none;
+  grid-column: 1;
+  justify-self: start;
+}
+
+.morb-navbar__nav--left {
+  grid-column: 1;
+  justify-self: start;
+  justify-content: flex-start;
+}
+
+.morb-brand-logo {
+  grid-column: 2;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.morb-brand-logo img {
+  display: block;
+  height: 8.25rem;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.morb-navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.85rem;
+}
+
+.morb-navbar__right {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.65rem;
+}
+
+.morb-navbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+/* Primary Nav Links + Subtle Underline Sweep */
+.morb-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--color-text-dark);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    var(--color-heritage-wine) 0%,
+    var(--color-antique-gold) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--transition-luxury);
+}
+
+.morb-nav-link:hover,
+.morb-nav-link:focus-visible,
+.morb-nav-link.is-active,
+.morb-nav-dropdown.is-open > .morb-nav-link {
+  color: var(--color-heritage-wine);
+}
+
+.morb-nav-link:hover::after,
+.morb-nav-link:focus-visible::after,
+.morb-nav-link.is-active::after,
+.morb-nav-dropdown.is-open > .morb-nav-link::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.morb-nav-link__chevron {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--color-antique-gold);
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-nav-dropdown.is-open .morb-nav-link__chevron {
+  transform: rotate(180deg);
+}
+
+/* Minimal Utility Icon Buttons */
+.morb-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-dark);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-subtle);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-icon-btn.hidden {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .morb-icon-btn.sm\:inline-flex {
+    display: inline-flex;
+  }
+}
+
+.morb-icon-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 1.45;
+}
+
+.morb-icon-btn:hover,
+.morb-icon-btn:focus-visible {
+  color: var(--color-heritage-wine);
+  border-color: rgba(185, 154, 104, 0.45);
+}
+
+.morb-icon-badge {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.1rem;
+  min-width: 0.95rem;
+  height: 0.95rem;
+  padding-inline: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-heritage-wine);
+  color: var(--color-white);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 999px;
+}
+
+/* Editorial Desktop Dropdowns (Shop & Collections) */
+.morb-nav-dropdown {
+  position: relative;
+}
+
+.morb-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  width: min(38rem, 86vw);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-subtle);
+  padding: 2rem 2.25rem;
+  box-shadow: 0 22px 44px -26px rgba(48, 42, 41, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(0, 8px);
+  transition:
+    opacity var(--duration-base) var(--transition-luxury),
+    transform var(--duration-base) var(--transition-luxury),
+    visibility var(--duration-base) var(--transition-luxury);
+  z-index: 55;
+}
+
+/* Invisible hover bridge so moving cursor into dropdown never flickers */
+.morb-dropdown-panel::before {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  left: 0;
+  right: 0;
+  height: 1rem;
+}
+
+.morb-nav-dropdown.is-open > .morb-dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, 0);
+}
+
+.morb-dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.morb-dropdown-heading {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-antique-gold);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.morb-dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.morb-dropdown-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-text-dark);
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--transition-luxury),
+    transform var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-dropdown-link:hover,
+.morb-dropdown-link:focus-visible {
+  color: var(--color-heritage-wine);
+  transform: translateX(3px);
+}
+
+.morb-dropdown-feature {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-hairline);
+  padding: 1.25rem;
+}
+
+/* Minimal Expandable Search Drawer */
+.morb-search-panel {
+  background-color: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-gold);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    max-height var(--duration-base) var(--transition-luxury),
+    opacity var(--duration-base) var(--transition-luxury),
+    visibility var(--duration-base) var(--transition-luxury);
+}
+
+.morb-search-panel.is-open {
+  max-height: 28rem;
+  opacity: 1;
+  visibility: visible;
+}
+
+.morb-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 1rem;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.morb-search-input {
+  flex: 1 1 auto;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-strong);
+  padding: 0.5rem 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--color-text-dark);
+}
+
+.morb-search-input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.morb-search-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-heritage-wine);
+}
+
+/* Mobile Navigation Drawer */
+.morb-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(48, 42, 41, 0.36);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--transition-luxury),
+    visibility var(--duration-base) var(--transition-luxury);
+}
+
+.morb-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.morb-mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 65;
+  width: min(23rem, 88vw);
+  background-color: var(--color-bg-primary);
+  border-right: 1px solid var(--color-border-gold);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--duration-base) var(--transition-luxury),
+    visibility var(--duration-base) var(--transition-luxury);
+}
+
+.morb-mobile-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.morb-mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.morb-mobile-drawer__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.morb-mobile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.morb-mobile-item {
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.morb-mobile-link,
+.morb-mobile-accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-dark);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.morb-mobile-link:hover,
+.morb-mobile-accordion-btn:hover {
+  color: var(--color-heritage-wine);
+}
+
+.morb-mobile-accordion-btn svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-antique-gold);
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-mobile-accordion-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.morb-mobile-submenu {
+  display: none;
+  padding-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--color-border-gold);
+  margin-bottom: 0.5rem;
+}
+
+.morb-mobile-submenu.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.morb-mobile-submenu a {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.morb-mobile-submenu a:hover {
+  color: var(--color-heritage-wine);
+}
+
+.morb-mobile-drawer__footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--color-border-hairline);
+  background-color: var(--color-white);
+}
+
+body.has-drawer-open {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Editorial Campaign Hero Section
+   ========================================================================== */
+
+.morb-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  margin-top: calc(var(--navbar-height) * -1);
+  padding-top: calc(var(--navbar-height) + clamp(1rem, 2vw, 1.75rem));
+  padding-bottom: clamp(3.25rem, 5.5vw, 5.25rem);
+  border-bottom: var(--border-thin);
+}
+
+/* Subtle Jaipur Courtyard Architectural Backdrop visible across the ultra-transparent navbar */
+.morb-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/jaipur-heritage-hawa-mahal.jpg");
+  background-size: cover;
+  background-position: center 32%;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.morb-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 240, 0.36) 0%,
+    rgba(250, 246, 240, 0.92) 38%,
+    rgba(250, 246, 240, 1) 52%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle Jaipur Blush architectural plane framed cleanly below the transparent navbar */
+.morb-hero__blush-plane {
+  position: absolute;
+  top: calc(var(--navbar-height) + 1rem);
+  right: 0;
+  width: 44%;
+  height: calc(82% - var(--navbar-height));
+  background-color: var(--color-bg-secondary);
+  border-left: 1px solid rgba(185, 154, 104, 0.28);
+  border-bottom: 1px solid rgba(185, 154, 104, 0.28);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(0, var(--hero-parallax-plane, 0px), 0);
+  will-change: transform;
+}
+
+.morb-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2.25rem, 4.5vw, 4.75rem);
+}
+
+.morb-hero__copy {
+  position: relative;
+  padding-block: 0.75rem;
+}
+
+.morb-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-overline);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-overline);
+  color: var(--color-heritage-wine);
+  margin-bottom: 1.25rem;
+}
+
+.morb-hero__feather-mark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-heritage-wine);
+  flex-shrink: 0;
+}
+
+.morb-hero__script {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 3.1vw, 2.75rem);
+  line-height: 1.08;
+  color: var(--color-heritage-wine);
+  margin-bottom: 0.85rem;
+}
+
+.morb-hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.1vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  color: var(--color-text-dark);
+  margin-bottom: 1.4rem;
+}
+
+.morb-hero__headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-heritage-wine);
+}
+
+.morb-hero__description {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  line-height: 1.72;
+  color: var(--color-text-muted);
+  max-width: 44ch;
+  margin-bottom: 2.25rem;
+}
+
+.morb-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.morb-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.25rem;
+  padding-top: 1.35rem;
+  border-top: var(--border-thin);
+}
+
+.morb-hero__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.morb-hero__meta-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-antique-gold);
+  font-weight: 500;
+}
+
+.morb-hero__meta-value {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-text-dark);
+}
+
+/* Right Editorial Visual Stage */
+.morb-hero__stage {
+  position: relative;
+  padding-left: clamp(1.25rem, 3.2vw, 2.75rem);
+  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* Offset Antique Gold Architectural Hairline Frame */
+.morb-hero__gold-outline {
+  position: absolute;
+  top: 1.35rem;
+  right: -0.85rem;
+  bottom: 0.35rem;
+  left: clamp(2.5rem, 4.6vw, 4rem);
+  border: 1px solid rgba(185, 154, 104, 0.62);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle Jaipur Jharokha Arch Watermark behind upper corner */
+.morb-hero__arch-ornament {
+  position: absolute;
+  top: -1.35rem;
+  right: -1.75rem;
+  color: rgba(185, 154, 104, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.morb-hero__image-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 31rem;
+  margin-left: auto;
+  aspect-ratio: 4 / 5;
+  max-height: 38.5rem;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-hairline);
+}
+
+.morb-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: scale(1);
+  transition: transform 1.2s var(--transition-luxury);
+}
+
+.morb-hero__image-wrap:hover .morb-hero__image {
+  transform: scale(1.025);
+}
+
+/* Subtle Editorial Caption Plate overlapping bottom-left of image */
+.morb-hero__plate {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 16.25rem;
+  background-color: rgba(250, 246, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-subtle);
+  padding: 1.125rem 1.25rem;
+  transform: translate3d(0, var(--hero-parallax-plate, 0px), 0);
+  will-change: transform;
+}
+
+.morb-hero__plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.morb-hero__plate-tag {
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-antique-gold);
+}
+
+.morb-hero__plate-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.morb-hero__plate-sub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Subtle Feather-Inspired Detail Micro-Interaction */
+.morb-hero__feather-mark svg,
+.morb-hero__plate svg,
+.morb-why-crest svg {
+  transform-origin: left bottom;
+  transition: transform 520ms var(--transition-luxury);
+}
+
+.morb-hero__eyebrow:hover .morb-hero__feather-mark svg,
+.morb-hero__plate:hover svg,
+.morb-why-crest:hover svg {
+  transform: rotate(-3deg) translateY(-1.5px);
+}
+
+/* Hero Entrance & Image Reveal Animations */
+.js-ready .morb-hero:not(.gsap-managed) [data-hero-stagger] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 700ms var(--transition-luxury),
+    transform 700ms var(--transition-luxury);
+}
+
+.js-ready .morb-hero:not(.gsap-managed).is-entered [data-hero-stagger] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .morb-hero:not(.gsap-managed) [data-hero-stagger="1"] { transition-delay: 60ms; }
+.js-ready .morb-hero:not(.gsap-managed) [data-hero-stagger="2"] { transition-delay: 140ms; }
+.js-ready .morb-hero:not(.gsap-managed) [data-hero-stagger="3"] { transition-delay: 220ms; }
+.js-ready .morb-hero:not(.gsap-managed) [data-hero-stagger="4"] { transition-delay: 300ms; }
+.js-ready .morb-hero:not(.gsap-managed) [data-hero-stagger="5"] { transition-delay: 380ms; }
+
+.js-ready .morb-hero:not(.gsap-managed) .morb-hero__image-wrap {
+  opacity: 0;
+  clip-path: inset(8% 0 0 0);
+  transition:
+    opacity 950ms var(--transition-luxury),
+    clip-path 950ms var(--transition-luxury);
+}
+
+.js-ready .morb-hero:not(.gsap-managed) .morb-hero__image-wrap .morb-hero__image {
+  transform: scale(1.07);
+}
+
+.js-ready .morb-hero:not(.gsap-managed).is-entered .morb-hero__image-wrap {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.js-ready .morb-hero:not(.gsap-managed).is-entered .morb-hero__image-wrap .morb-hero__image {
+  transform: scale(1);
+}
+
+.morb-hero.is-entered .morb-hero__image-wrap:hover .morb-hero__image {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready [data-hero-stagger],
+  .js-ready .morb-hero__image-wrap,
+  .js-ready .morb-hero__image-wrap .morb-hero__image {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .morb-hero__blush-plane,
+  .morb-hero__plate {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Connected Editorial Sections: Brand Introduction & Jaipur Heritage
+   ========================================================================== */
+
+/* Vertical Gold Thread Connector (Hero -> Story) */
+.morb-thread-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  color: var(--color-antique-gold);
+}
+
+.morb-thread-connector__line {
+  width: 1px;
+  height: 3rem;
+  background-color: var(--color-border-gold);
+}
+
+/* Delicate Gold Ornament Separator */
+.morb-gold-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+  color: var(--color-antique-gold);
+}
+
+.morb-gold-ornament__line {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--color-border-gold);
+}
+
+.morb-gold-ornament__line--short {
+  width: 1.5rem;
+}
+
+/* Section 1: Brand Introduction */
+.morb-story-section {
+  position: relative;
+  background-color: var(--color-white);
+  padding-bottom: var(--space-section-lg);
+}
+
+.morb-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+
+.morb-story-visual {
+  position: relative;
+  padding-top: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.morb-jaali-watermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: rgba(185, 154, 104, 0.34);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.morb-story-visual__frame {
+  position: relative;
+  z-index: 1;
+  max-width: 30.5rem;
+}
+
+.morb-story-visual__frame img {
+  object-position: center 12%;
+}
+
+.morb-story-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: var(--border-thin);
+  max-width: 30.5rem;
+}
+
+.morb-story-copy {
+  max-width: 32rem;
+}
+
+.morb-editorial-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.8vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-text-dark);
+}
+
+.morb-editorial-heading em {
+  font-style: italic;
+  color: var(--color-heritage-wine);
+}
+
+/* Narrative Bridge Divider */
+.morb-chapter-bridge {
+  background-color: var(--color-white);
+  padding-block: 0.5rem;
+}
+
+/* Section 2: Jaipur Heritage */
+.morb-heritage-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-heritage-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 5.5rem);
+}
+
+.morb-heritage-copy {
+  max-width: 32rem;
+}
+
+.morb-heritage-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.35rem;
+  margin-top: 1.75rem;
+  margin-bottom: 2.25rem;
+  padding-block: 1rem;
+  border-top: var(--border-thin);
+  border-bottom: var(--border-thin);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+
+.morb-heritage-pillars__dot {
+  color: var(--color-antique-gold);
+}
+
+.morb-heritage-visual {
+  position: relative;
+  padding-right: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.morb-heritage-visual__blush-mat {
+  position: absolute;
+  top: 2.25rem;
+  right: 0;
+  bottom: 0;
+  left: 3.5rem;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid rgba(185, 154, 104, 0.35);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.morb-heritage-visual__arch {
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+  margin-left: auto;
+}
+
+.morb-heritage-visual__tag {
+  position: absolute;
+  left: 0;
+  bottom: 2.25rem;
+  z-index: 2;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-subtle);
+  padding: 0.85rem 1.25rem;
+}
+
+/* Scroll Image Reveal Animation (CSS fallback when GSAP is inactive) */
+.js-ready:not(.has-gsap) [data-reveal-image] {
+  opacity: 0;
+  clip-path: inset(8% 0 0 0);
+  transition:
+    opacity 900ms var(--transition-luxury),
+    clip-path 900ms var(--transition-luxury);
+}
+
+.js-ready:not(.has-gsap) [data-reveal-image] img {
+  transform: scale(1.06);
+  transition: transform 1.15s var(--transition-luxury);
+}
+
+.js-ready:not(.has-gsap) [data-reveal-image].is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.js-ready:not(.has-gsap) [data-reveal-image].is-visible img {
+  transform: scale(1);
+}
+
+[data-reveal-image] img {
+  transition: transform 900ms var(--transition-luxury);
+}
+
+[data-reveal-image]:hover img {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready [data-reveal-image],
+  .js-ready [data-reveal-image] img {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Shop by Collection — Asymmetric Editorial Grid
+   ========================================================================== */
+
+.morb-collections-section {
+  background-color: var(--color-white);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-collections-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: 2rem 4rem;
+  margin-bottom: clamp(3rem, 5vw, 4.75rem);
+  padding-bottom: 2rem;
+  border-bottom: var(--border-thin);
+}
+
+.morb-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+}
+
+.morb-collections-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.morb-collections-col--staggered {
+  margin-top: clamp(3rem, 6vw, 5.75rem);
+}
+
+/* Borderless Editorial Collection Link */
+.morb-collection-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.morb-collection-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+}
+
+.morb-collection-media--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.morb-collection-media--wide {
+  aspect-ratio: 4 / 3;
+}
+
+.morb-collection-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 850ms var(--transition-luxury);
+}
+
+.morb-collection-card:hover .morb-collection-media img,
+.morb-collection-card:focus-visible .morb-collection-media img {
+  transform: scale(1.045);
+}
+
+.morb-collection-body {
+  padding-top: 1.25rem;
+}
+
+.morb-collection-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.morb-collection-index {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--color-antique-gold);
+}
+
+.morb-collection-tag {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-text-subtle);
+}
+
+.morb-collection-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text-dark);
+  margin-bottom: 0.35rem;
+  transition: color var(--duration-base) var(--transition-luxury);
+}
+
+.morb-collection-card:hover .morb-collection-title {
+  color: var(--color-heritage-wine);
+}
+
+.morb-collection-desc {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.morb-collection-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-text-dark);
+  padding-bottom: 0.25rem;
+}
+
+.morb-collection-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-heritage-wine);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition:
+    transform var(--duration-base) var(--transition-luxury),
+    background-color var(--duration-base) var(--transition-luxury);
+}
+
+.morb-collection-card:hover .morb-collection-cta,
+.morb-collection-card:focus-visible .morb-collection-cta {
+  color: var(--color-heritage-wine);
+}
+
+.morb-collection-card:hover .morb-collection-cta::after,
+.morb-collection-card:focus-visible .morb-collection-cta::after {
+  transform: scaleX(1);
+}
+
+.morb-collection-cta__arrow {
+  display: inline-block;
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-collection-card:hover .morb-collection-cta__arrow,
+.morb-collection-card:focus-visible .morb-collection-cta__arrow {
+  transform: translateX(5px);
+}
+
+/* Subtle Signature Highlight Strip for Pink City Edit */
+.morb-collection-card--featured .morb-collection-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+  background-color: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-gold);
+}
+
+/* Shop Category Navigation Pills (for shop.html) */
+.morb-shop-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-dark);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-hairline);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-shop-pill:hover,
+.morb-shop-pill.is-active {
+  background-color: var(--color-heritage-wine);
+  color: var(--color-white);
+  border-color: var(--color-heritage-wine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morb-collection-media img,
+  .morb-collection-cta::after,
+  .morb-collection-cta__arrow {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   New Arrivals — Editorial Product Grid
+   ========================================================================== */
+
+.morb-arrivals-section {
+  background-color: var(--color-bg-primary);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-arrivals-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-bottom: 1.75rem;
+  border-bottom: var(--border-thin);
+}
+
+/* Editorial Category Filter Tabs */
+.morb-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.morb-filter-tab {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-filter-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-heritage-wine);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-filter-tab:hover,
+.morb-filter-tab.is-active {
+  color: var(--color-heritage-wine);
+}
+
+.morb-filter-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 4-Column Desktop Product Grid */
+.morb-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.75rem;
+}
+
+.morb-product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.morb-product-media-wrap {
+  position: relative;
+}
+
+.morb-product-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid rgba(48, 42, 41, 0.08);
+  transition: border-color var(--duration-base) var(--transition-luxury);
+}
+
+.morb-product-card:hover .morb-product-media {
+  border-color: rgba(185, 154, 104, 0.48);
+}
+
+.morb-product-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition:
+    opacity 620ms var(--transition-luxury),
+    transform 950ms var(--transition-luxury);
+}
+
+.morb-product-img--secondary {
+  opacity: 0;
+  transform: scale(1.045);
+}
+
+.morb-product-card:hover .morb-product-img--primary,
+.morb-product-card:focus-within .morb-product-img--primary {
+  opacity: 0.15;
+  transform: scale(1.035);
+}
+
+.morb-product-card:hover .morb-product-img--secondary,
+.morb-product-card:focus-within .morb-product-img--secondary {
+  opacity: 1;
+  transform: scale(1.015);
+}
+
+/* Minimal Label Badge */
+.morb-product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  padding: 0.32rem 0.65rem;
+  background-color: rgba(250, 246, 240, 0.94);
+  border: 1px solid rgba(185, 154, 104, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-dark);
+}
+
+.morb-product-badge--bestseller {
+  color: var(--color-heritage-wine);
+  border-color: rgba(120, 54, 74, 0.4);
+}
+
+/* Wishlist Icon Button */
+.morb-wishlist-btn {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
+  width: 2.15rem;
+  height: 2.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(250, 246, 240, 0.92);
+  border: 1px solid rgba(48, 42, 41, 0.12);
+  border-radius: 999px;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury),
+    transform var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-wishlist-btn svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.5;
+  transition: fill var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-wishlist-btn:hover {
+  border-color: var(--color-heritage-wine);
+  color: var(--color-heritage-wine);
+  transform: scale(1.06);
+}
+
+.morb-wishlist-btn.is-wishlisted {
+  background-color: var(--color-heritage-wine);
+  border-color: var(--color-heritage-wine);
+  color: var(--color-white);
+}
+
+.morb-wishlist-btn.is-wishlisted svg {
+  fill: currentColor;
+}
+
+/* Quick Add Hover Overlay (Sizes + Quick Add Button) */
+.morb-quick-add {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  background-color: rgba(250, 246, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border-gold);
+  padding: 0.65rem 0.7rem;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--transition-luxury),
+    transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-product-card:hover .morb-quick-add,
+.morb-product-card:focus-within .morb-quick-add {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.morb-size-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.morb-size-pill {
+  min-width: 1.75rem;
+  height: 1.55rem;
+  padding-inline: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-text-dark);
+  background-color: transparent;
+  border: 1px solid rgba(48, 42, 41, 0.16);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-size-pill:hover {
+  border-color: var(--color-heritage-wine);
+  color: var(--color-heritage-wine);
+}
+
+.morb-size-pill.is-selected {
+  background-color: var(--color-text-dark);
+  border-color: var(--color-text-dark);
+  color: var(--color-bg-primary);
+}
+
+.morb-quick-add-btn {
+  width: 100%;
+  padding: 0.58rem 0.75rem;
+  background-color: var(--color-heritage-wine);
+  color: var(--color-white);
+  border: 1px solid var(--color-heritage-wine);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-quick-add-btn:hover {
+  background-color: var(--color-wine-hover);
+}
+
+/* Minimal Product Metadata */
+.morb-product-info {
+  padding-top: 0.95rem;
+}
+
+.morb-product-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.morb-color-list {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.morb-color-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(48, 42, 41, 0.25);
+  padding: 0;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-color-dot.is-selected {
+  outline: 1px solid var(--color-heritage-wine);
+  outline-offset: 2px;
+}
+
+.morb-product-sizes-summary {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.morb-product-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-text-dark);
+  margin-bottom: 0.35rem;
+  transition: color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-product-card:hover .morb-product-title {
+  color: var(--color-heritage-wine);
+}
+
+.morb-product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.morb-product-price {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  letter-spacing: 0.02em;
+}
+
+.morb-product-price-old {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morb-product-img,
+  .morb-quick-add,
+  .morb-wishlist-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Section 5: Signature Collection
+   ========================================================================== */
+
+.morb-signature-section {
+  position: relative;
+  background-color: var(--color-white);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-signature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.morb-signature-visual {
+  position: relative;
+  padding-top: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.morb-signature-visual__blush {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68%;
+  height: 72%;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid rgba(185, 154, 104, 0.28);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.morb-signature-visual__frame {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 3;
+}
+
+.morb-signature-visual__frame img {
+  object-position: center 22%;
+}
+
+.morb-signature-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: var(--border-thin);
+}
+
+.morb-signature-copy {
+  max-width: 30rem;
+}
+
+.morb-signature-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 2rem 2.35rem;
+  padding-block: 1.25rem;
+  border-top: var(--border-thin);
+  border-bottom: var(--border-thin);
+}
+
+.morb-signature-details__label {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-antique-gold);
+  margin-bottom: 0.25rem;
+}
+
+.morb-signature-details__value {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  color: var(--color-text-dark);
+}
+
+/* ==========================================================================
+   Section 6: Why Morbaani — Editorial Ledger Layout (No Ordinary Cards)
+   ========================================================================== */
+
+.morb-why-section {
+  background-color: var(--color-bg-primary);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.morb-why-intro {
+  position: sticky;
+  top: 10rem;
+  max-width: 26rem;
+}
+
+.morb-why-crest {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: var(--border-thin);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--color-antique-gold);
+}
+
+.morb-why-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.morb-why-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem 2.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 2rem;
+  padding-left: 1.25rem;
+  border-top: var(--border-thin);
+  transition:
+    padding-left var(--duration-base) var(--transition-luxury),
+    border-color var(--duration-base) var(--transition-luxury);
+}
+
+.morb-why-row:last-child {
+  border-bottom: var(--border-thin);
+}
+
+.morb-why-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background-color: var(--color-heritage-wine);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-why-row:hover {
+  padding-left: 1.75rem;
+}
+
+.morb-why-row:hover::before {
+  transform: scaleY(1);
+}
+
+.morb-why-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-antique-gold);
+  transition: color var(--duration-base) var(--transition-luxury);
+}
+
+.morb-why-row:hover .morb-why-num {
+  color: var(--color-heritage-wine);
+}
+
+.morb-why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.2rem;
+  color: var(--color-heritage-wine);
+  opacity: 0.82;
+  transition:
+    opacity var(--duration-base) var(--transition-luxury),
+    transform var(--duration-base) var(--transition-luxury);
+}
+
+.morb-why-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 1.35;
+}
+
+.morb-why-row:hover .morb-why-icon {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.morb-why-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-dark);
+  margin-bottom: 0.45rem;
+}
+
+.morb-why-desc {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 50ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morb-why-row,
+  .morb-why-row::before,
+  .morb-why-icon {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Section 7: Customer Love — Editorial Testimonial Slider
+   ========================================================================== */
+
+.morb-reviews-section {
+  background-color: var(--color-white);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  max-width: 60rem;
+  margin-inline: auto;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.morb-demo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-text-subtle);
+  border: 1px solid var(--color-border-hairline);
+  padding: 0.4rem 0.85rem;
+  background-color: var(--color-bg-primary);
+}
+
+.morb-review-stage {
+  max-width: 60rem;
+  margin-inline: auto;
+  border-top: 1px solid var(--color-border-gold);
+  border-bottom: 1px solid var(--color-border-gold);
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  position: relative;
+}
+
+.morb-review-slide {
+  transition:
+    opacity 360ms var(--transition-luxury),
+    transform 360ms var(--transition-luxury);
+}
+
+.morb-review-slide.is-transitioning {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.morb-review-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.morb-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-antique-gold);
+}
+
+.morb-review-stars svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+  stroke-width: 1.4;
+}
+
+.morb-review-edition {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-heritage-wine);
+}
+
+.morb-review-quote-wrap {
+  position: relative;
+  padding-left: clamp(0rem, 2.5vw, 2.5rem);
+  margin-bottom: 2.25rem;
+}
+
+.morb-review-mark {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 5vw, 5rem);
+  line-height: 0.65;
+  color: var(--color-antique-gold);
+  opacity: 0.55;
+  display: block;
+  margin-bottom: 0.75rem;
+  user-select: none;
+}
+
+.morb-review-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.38;
+  color: var(--color-text-dark);
+  max-width: 46ch;
+}
+
+.morb-review-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-left: clamp(0rem, 2.5vw, 2.5rem);
+}
+
+.morb-review-author {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-dark);
+}
+
+.morb-review-location {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+  margin-top: 0.2rem;
+}
+
+.morb-review-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.morb-review-dashes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.morb-review-dash {
+  width: 1.5rem;
+  height: 2px;
+  background-color: var(--color-border-hairline);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--transition-luxury),
+    width var(--duration-base) var(--transition-luxury);
+}
+
+.morb-review-dash.is-active {
+  width: 2.35rem;
+  background-color: var(--color-heritage-wine);
+}
+
+.morb-review-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.morb-review-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-review-arrow svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.4;
+}
+
+.morb-review-arrow:hover,
+.morb-review-arrow:focus-visible {
+  background-color: var(--color-heritage-wine);
+  border-color: var(--color-heritage-wine);
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Section 8: Instagram Gallery — Life in Morbaani
+   ========================================================================== */
+
+.morb-insta-section {
+  background-color: var(--color-bg-primary);
+  padding-block: var(--space-section-lg);
+  border-bottom: var(--border-thin);
+}
+
+.morb-insta-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-bottom: 1.75rem;
+  border-bottom: var(--border-thin);
+}
+
+.morb-insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.morb-insta-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid rgba(48, 42, 41, 0.08);
+  text-decoration: none;
+}
+
+.morb-insta-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 850ms var(--transition-luxury);
+}
+
+.morb-insta-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: rgba(48, 42, 41, 0.42);
+  color: var(--color-white);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--transition-luxury);
+}
+
+.morb-insta-overlay svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 1.45;
+}
+
+.morb-insta-caption {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-bg-primary);
+}
+
+.morb-insta-tile:hover img,
+.morb-insta-tile:focus-visible img {
+  transform: scale(1.05);
+}
+
+.morb-insta-tile:hover .morb-insta-overlay,
+.morb-insta-tile:focus-visible .morb-insta-overlay {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morb-review-slide,
+  .morb-insta-tile img,
+  .morb-insta-overlay {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Section 9: Newsletter — Heritage Wine Editorial Invitation
+   ========================================================================== */
+
+.morb-newsletter-section {
+  position: relative;
+  background-color: var(--color-heritage-wine);
+  color: var(--color-bg-primary);
+  padding-block: clamp(4.5rem, 7vw, 6.75rem);
+  border-bottom: 1px solid rgba(185, 154, 104, 0.35);
+}
+
+.morb-newsletter-box {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid rgba(185, 154, 104, 0.42);
+  position: relative;
+}
+
+.morb-newsletter-box::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid rgba(185, 154, 104, 0.2);
+  pointer-events: none;
+}
+
+.morb-newsletter-ornament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-antique-gold);
+  margin-bottom: 1.25rem;
+}
+
+.morb-newsletter-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.6vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-white);
+  margin-bottom: 0.85rem;
+}
+
+.morb-newsletter-heading em {
+  font-style: italic;
+  color: var(--color-bg-secondary);
+}
+
+.morb-newsletter-desc {
+  font-family: var(--font-sans);
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  color: rgba(250, 246, 240, 0.84);
+  max-width: 44ch;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+}
+
+.morb-newsletter-form {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  max-width: 31rem;
+  margin-inline: auto;
+  border: 1px solid rgba(185, 154, 104, 0.65);
+  background-color: rgba(250, 246, 240, 0.08);
+}
+
+.morb-newsletter-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0.95rem 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-white);
+}
+
+.morb-newsletter-input::placeholder {
+  color: rgba(250, 246, 240, 0.62);
+}
+
+.morb-newsletter-input:focus {
+  outline: none;
+  background-color: rgba(250, 246, 240, 0.13);
+}
+
+.morb-newsletter-btn {
+  flex-shrink: 0;
+  padding: 0.95rem 1.65rem;
+  background-color: var(--color-bg-primary);
+  color: var(--color-heritage-wine);
+  border: 0;
+  border-left: 1px solid rgba(185, 154, 104, 0.65);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-newsletter-btn:hover,
+.morb-newsletter-btn:focus-visible {
+  background-color: var(--color-antique-gold);
+  color: var(--color-white);
+}
+
+.morb-newsletter-feedback {
+  position: relative;
+  z-index: 2;
+  max-width: 31rem;
+  margin: 0.95rem auto 0;
+  min-height: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.morb-newsletter-feedback.is-error {
+  color: #FFD5DC;
+}
+
+.morb-newsletter-feedback.is-success {
+  color: var(--color-bg-primary);
+  padding: 0.85rem 1.15rem;
+  border: 1px solid rgba(185, 154, 104, 0.55);
+  background-color: rgba(250, 246, 240, 0.1);
+}
+
+/* ==========================================================================
+   Section 10: Luxury Multi-Column Footer
+   ========================================================================== */
+
+.morb-footer {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-dark);
+  border-top: 1px solid var(--color-border-gold);
+}
+
+.morb-footer__main {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+}
+
+.morb-footer__ornament {
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.morb-footer-grid {
+  display: grid;
+  grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 2.25rem;
+  align-items: start;
+}
+
+.morb-footer-brand {
+  max-width: 19rem;
+}
+
+.morb-footer-logo {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+}
+
+.morb-footer-logo img {
+  display: block;
+  height: 4.1rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.morb-footer-tagline {
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: var(--color-heritage-wine);
+  margin-bottom: 0.65rem;
+}
+
+.morb-footer-note {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.morb-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.morb-social-link {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-heritage-wine);
+  border: 1px solid var(--color-border-gold);
+  background-color: var(--color-white);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-social-link svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.5;
+}
+
+.morb-social-link:hover,
+.morb-social-link:focus-visible {
+  background-color: var(--color-heritage-wine);
+  border-color: var(--color-heritage-wine);
+  color: var(--color-white);
+}
+
+.morb-footer-heading {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-heritage-wine);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.morb-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.morb-footer-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding-bottom: 0.1rem;
+  transition:
+    color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-antique-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 340ms var(--transition-luxury);
+}
+
+.morb-footer-link:hover,
+.morb-footer-link:focus-visible {
+  color: var(--color-heritage-wine);
+}
+
+.morb-footer-link:hover::after,
+.morb-footer-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.morb-footer-bottom {
+  background-color: var(--color-heritage-wine);
+  color: rgba(250, 246, 240, 0.86);
+  padding-block: 1.1rem;
+  border-top: 1px solid rgba(185, 154, 104, 0.35);
+}
+
+.morb-footer-bottom__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   Inner Pages: Breadcrumbs, Shop, PDP, Wishlist, Cart, Contact & Account
+   ========================================================================== */
+
+.morb-page-banner {
+  background-color: var(--color-bg-primary);
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+  border-bottom: var(--border-thin);
+}
+
+.morb-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.morb-breadcrumbs a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-breadcrumbs a:hover {
+  color: var(--color-heritage-wine);
+}
+
+/* Shop Layout & Filters */
+.morb-shop-section {
+  background-color: var(--color-white);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.morb-shop-layout {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.morb-filter-sidebar {
+  position: sticky;
+  top: 9.75rem;
+  border-right: var(--border-thin);
+  padding-right: 1.75rem;
+}
+
+.morb-filter-group {
+  padding-block: 1.25rem;
+  border-bottom: var(--border-thin);
+}
+
+.morb-filter-group:first-child {
+  padding-top: 0;
+}
+
+.morb-filter-title {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-heritage-wine);
+  margin-bottom: 0.9rem;
+}
+
+.morb-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.morb-filter-radio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84375rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.morb-filter-radio input {
+  accent-color: var(--color-heritage-wine);
+}
+
+.morb-filter-size-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.morb-filter-chip {
+  padding: 0.42rem 0.72rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--color-border-hairline);
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-filter-chip:hover,
+.morb-filter-chip.is-active {
+  background-color: var(--color-heritage-wine);
+  border-color: var(--color-heritage-wine);
+  color: var(--color-white);
+}
+
+.morb-filter-color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.morb-filter-color-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.72rem;
+  border: 1px solid var(--color-border-hairline);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-filter-color-btn.is-active {
+  border-color: var(--color-heritage-wine);
+  background-color: var(--color-bg-secondary);
+}
+
+.morb-shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: var(--border-thin);
+}
+
+.morb-sort-select {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-hairline);
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-text-dark);
+  cursor: pointer;
+}
+
+.morb-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.morb-mobile-filter-btn {
+  display: none;
+}
+
+/* Mobile Filter Drawer */
+.morb-filter-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  width: min(22rem, 90vw);
+  background-color: var(--color-bg-primary);
+  border-left: 1px solid var(--color-border-gold);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--duration-base) var(--transition-luxury),
+    visibility var(--duration-base) var(--transition-luxury);
+}
+
+.morb-filter-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Product Details Page */
+.morb-pdp-section {
+  background-color: var(--color-white);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: var(--border-thin);
+}
+
+.morb-pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4.75rem);
+  align-items: start;
+}
+
+.morb-pdp-gallery {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.morb-pdp-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.morb-pdp-thumb {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--color-border-hairline);
+  padding: 0;
+  background: var(--color-bg-secondary);
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    opacity var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-pdp-thumb.is-active,
+.morb-pdp-thumb:hover {
+  opacity: 1;
+  border-color: var(--color-heritage-wine);
+}
+
+.morb-pdp-thumb img,
+.morb-pdp-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.morb-pdp-main {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-hairline);
+}
+
+.morb-pdp-main img {
+  transition: transform 900ms var(--transition-luxury);
+}
+
+.morb-pdp-main:hover img {
+  transform: scale(1.03);
+}
+
+.morb-discount-pill {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-heritage-wine);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid rgba(120, 54, 74, 0.25);
+  padding: 0.25rem 0.55rem;
+}
+
+.morb-qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border-strong);
+  height: 3.1rem;
+}
+
+.morb-qty-btn {
+  width: 2.5rem;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--color-text-dark);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.morb-qty-btn:hover {
+  color: var(--color-heritage-wine);
+}
+
+.morb-qty-value {
+  min-width: 2.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.morb-pdp-details-block {
+  border-top: var(--border-thin);
+  padding-block: 1.15rem;
+}
+
+.morb-pdp-details-block:last-child {
+  border-bottom: var(--border-thin);
+}
+
+/* Modal (Size Guide, Quick View & Demo Checkout) */
+.morb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(48, 42, 41, 0.44);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms var(--transition-luxury),
+    visibility 360ms var(--transition-luxury);
+}
+
+.morb-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.morb-modal {
+  width: 100%;
+  max-width: 36rem;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-gold);
+  padding: 2rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(14px) scale(0.975);
+  box-shadow: 0 28px 60px -30px rgba(48, 42, 41, 0.35);
+  transition:
+    opacity 380ms var(--transition-luxury),
+    transform 380ms var(--transition-luxury);
+}
+
+.morb-modal-backdrop.is-open .morb-modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.morb-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.morb-size-table th,
+.morb-size-table td {
+  padding: 0.65rem 0.5rem;
+  text-align: left;
+  border-bottom: var(--border-thin);
+}
+
+.morb-size-table th {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-heritage-wine);
+}
+
+/* Cart & Wishlist Layouts */
+.morb-cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.morb-cart-item {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border-bottom: var(--border-thin);
+}
+
+.morb-cart-item:first-child {
+  border-top: var(--border-thin);
+}
+
+.morb-cart-thumb {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-thin);
+}
+
+.morb-cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.morb-cart-summary {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-gold);
+  padding: 2rem;
+}
+
+/* Forms: Contact & Auth */
+.morb-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.morb-form-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-dark);
+}
+
+.morb-form-input,
+.morb-form-textarea {
+  width: 100%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-hairline);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-text-dark);
+  transition: border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-form-input:focus,
+.morb-form-textarea:focus {
+  outline: none;
+  border-color: var(--color-heritage-wine);
+}
+
+.morb-form-error {
+  font-size: 0.78rem;
+  color: var(--color-heritage-wine);
+  min-height: 1.1rem;
+}
+
+.morb-auth-wrap {
+  max-width: 32rem;
+  margin-inline: auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.morb-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: var(--border-thin);
+  margin-bottom: 2rem;
+}
+
+.morb-auth-tab {
+  padding-block: 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+}
+
+.morb-auth-tab.is-active {
+  color: var(--color-heritage-wine);
+  border-bottom-color: var(--color-heritage-wine);
+}
+
+.morb-input-password-wrap {
+  position: relative;
+}
+
+.morb-password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Quick View Trigger, Quick View Modal, Cart Drawer & Live Search Results
+   ========================================================================== */
+
+.morb-quickview-btn {
+  position: absolute;
+  top: 3.2rem;
+  right: 0.7rem;
+  z-index: 3;
+  width: 2.15rem;
+  height: 2.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(250, 246, 240, 0.92);
+  border: 1px solid rgba(48, 42, 41, 0.12);
+  border-radius: 999px;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--duration-base) var(--transition-luxury),
+    transform var(--duration-base) var(--transition-luxury),
+    color var(--duration-fast) var(--transition-luxury),
+    border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-quickview-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke-width: 1.5;
+}
+
+.morb-product-card:hover .morb-quickview-btn,
+.morb-product-card:focus-within .morb-quickview-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.morb-quickview-btn:hover {
+  border-color: var(--color-heritage-wine);
+  color: var(--color-heritage-wine);
+}
+
+/* Quick View Wide Modal */
+.morb-modal--wide {
+  max-width: 50rem;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.morb-qv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Slide-Over Shopping Cart Drawer */
+.morb-cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 75;
+  width: min(26.5rem, 94vw);
+  background-color: var(--color-white);
+  border-left: 1px solid var(--color-border-gold);
+  box-shadow: -22px 0 48px -28px rgba(48, 42, 41, 0.24);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 460ms var(--transition-luxury),
+    visibility 460ms var(--transition-luxury);
+}
+
+.morb-cart-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.morb-cart-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.morb-cart-drawer__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.morb-cart-drawer__footer {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border-gold);
+}
+
+.morb-drawer-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.morb-drawer-item:last-child {
+  border-bottom: 0;
+}
+
+.morb-drawer-item__thumb {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-thin);
+}
+
+.morb-drawer-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+/* Live Search Results */
+.morb-search-results {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.morb-search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-hairline);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--duration-fast) var(--transition-luxury);
+}
+
+.morb-search-result-item:hover {
+  border-color: var(--color-heritage-wine);
+}
+
+.morb-search-result-item img {
+  width: 2.75rem;
+  height: 3.65rem;
+  object-fit: cover;
+  object-position: center 15%;
+  flex-shrink: 0;
+}

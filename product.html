@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore garment details, fabric notes, size guide, and styling for Morbaani kurtis." />
+  <title>MORBAANI — Product Details</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Italianno&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tailwind.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body id="top" class="bg-ivory text-ink font-sans antialiased">
+
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="morb-announcement" role="region" aria-label="Brand Announcement">
+    <div class="morb-container">
+      <div class="morb-announcement__inner">
+        <a href="./index.html#collections" data-nav-action="Explore Our New Collection" class="morb-announcement__link">
+          <span>A Little Jaipur in Every Thread</span>
+          <span class="morb-announcement__divider" aria-hidden="true">|</span>
+          <span class="morb-announcement__cta">Explore Our New Collection</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation -->
+  <header id="site-navbar" class="morb-navbar">
+    <div class="morb-container">
+      <div class="morb-navbar__inner">
+        <!-- Mobile Menu Trigger -->
+        <div class="morb-navbar__mobile-trigger">
+          <button
+            type="button"
+            id="mobile-menu-open"
+            class="morb-icon-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Left Desktop Navigation: Home, Shop, Collections -->
+        <nav aria-label="Main Navigation" class="morb-navbar__nav morb-navbar__nav--left">
+          <a href="./index.html" class="morb-nav-link">Home</a>
+
+          <!-- Shop Dropdown -->
+          <div class="morb-nav-dropdown" data-dropdown>
+            <button
+              type="button"
+              class="morb-nav-link is-active"
+              data-dropdown-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="dropdown-shop"
+            >
+              <span>Shop</span>
+              <i data-lucide="chevron-down" class="morb-nav-link__chevron" aria-hidden="true"></i>
+            </button>
+
+            <div id="dropdown-shop" class="morb-dropdown-panel" role="region" aria-label="Shop Categories">
+              <div class="morb-dropdown-grid">
+                <div>
+                  <p class="morb-dropdown-heading">By Silhouette</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./shop.html" class="morb-dropdown-link">All Kurtis</a></li>
+                    <li><a href="./shop.html?category=everyday-grace" class="morb-dropdown-link">Everyday Grace Kurtis</a></li>
+                    <li><a href="./shop.html?category=festive-muse" class="morb-dropdown-link">Festive Muse Sets</a></li>
+                    <li><a href="./shop.html?category=the-classics" class="morb-dropdown-link">The Classics</a></li>
+                    <li><a href="./shop.html?category=pink-city-edit" class="morb-dropdown-link">Pink City Edit</a></li>
+                    <li><a href="./index.html#new-arrivals" class="morb-dropdown-link">New Arrivals</a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="morb-dropdown-heading">By Craft</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./shop.html?category=pink-city-edit" class="morb-dropdown-link">Hand-Block Sanganeri</a></li>
+                    <li><a href="./shop.html?category=festive-muse" class="morb-dropdown-link">Gota Patti &amp; Zari</a></li>
+                    <li><a href="./shop.html?category=everyday-grace" class="morb-dropdown-link">Cotton Mulmul</a></li>
+                    <li><a href="./index.html#signature-collection" class="morb-dropdown-link">Chanderi Atelier</a></li>
+                  </ul>
+                </div>
+
+                <div class="morb-dropdown-feature">
+                  <p class="text-overline text-overline--gold mb-2">New Season</p>
+                  <p class="font-serif text-xl text-ink leading-snug mb-3">
+                    Jaipur Mulmul &amp; Chanderi Edits
+                  </p>
+                  <p class="text-xs text-ink/70 leading-relaxed mb-4">
+                    Breathable handwoven silhouettes dyed in warm ivory and rosewater.
+                  </p>
+                  <a href="./index.html#new-arrivals" class="btn-link">
+                    <span>Shop New Arrivals</span>
+                    <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collections Dropdown -->
+          <div class="morb-nav-dropdown" data-dropdown>
+            <button
+              type="button"
+              class="morb-nav-link"
+              data-dropdown-trigger
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="dropdown-collections"
+            >
+              <span>Collections</span>
+              <i data-lucide="chevron-down" class="morb-nav-link__chevron" aria-hidden="true"></i>
+            </button>
+
+            <div id="dropdown-collections" class="morb-dropdown-panel" role="region" aria-label="Curated Collections">
+              <div class="morb-dropdown-grid">
+                <div>
+                  <p class="morb-dropdown-heading">Signature Edits</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./shop.html?category=everyday-grace" class="morb-dropdown-link">Everyday Grace</a></li>
+                    <li><a href="./shop.html?category=festive-muse" class="morb-dropdown-link">Festive Muse</a></li>
+                    <li><a href="./shop.html?category=the-classics" class="morb-dropdown-link">The Classics</a></li>
+                    <li><a href="./shop.html?category=pink-city-edit" class="morb-dropdown-link">Pink City Edit</a></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="morb-dropdown-heading">Curated Stories</p>
+                  <ul class="morb-dropdown-list">
+                    <li><a href="./index.html#signature-collection" class="morb-dropdown-link">Signature Collection</a></li>
+                    <li><a href="./index.html#jaipur-heritage" class="morb-dropdown-link">Jaipur Heritage</a></li>
+                    <li><a href="./index.html#instagram-gallery" class="morb-dropdown-link">Life in Morbaani</a></li>
+                  </ul>
+                </div>
+
+                <div class="morb-dropdown-feature">
+                  <p class="text-overline text-overline--gold mb-2">Atelier Lookbook</p>
+                  <p class="font-script text-2xl text-wine leading-none mb-2">Soul of the Pink City</p>
+                  <p class="text-xs text-ink/70 leading-relaxed mb-4">
+                    Editorial portraits inspired by Jaipur sandstone courtyards.
+                  </p>
+                  <a href="./index.html#collections" class="btn-link">
+                    <span>Explore Collections</span>
+                    <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Exact Horizontal Centre: Enlarged Original Morbaani Logo -->
+        <a href="./index.html" class="morb-brand-logo" aria-label="Morbaani Home">
+          <img
+            src="./assets/logo/morbaani-logo.png"
+            alt="Morbaani — Soul of the Pink City"
+          />
+        </a>
+
+        <!-- Right Zone: Our Story, Contact & Utility Icons -->
+        <div class="morb-navbar__right">
+          <nav aria-label="Brand &amp; Care Navigation" class="morb-navbar__nav morb-navbar__nav--right">
+            <a href="./about.html" class="morb-nav-link">Our Story</a>
+            <a href="./contact.html" class="morb-nav-link">Contact</a>
+          </nav>
+
+          <div class="morb-navbar__actions">
+            <button
+              type="button"
+              id="search-toggle"
+              class="morb-icon-btn"
+              aria-label="Search collections"
+              aria-expanded="false"
+              aria-controls="navbar-search-panel"
+            >
+              <i data-lucide="search" aria-hidden="true"></i>
+            </button>
+
+            <a
+              href="./account.html"
+              class="morb-icon-btn hidden sm:inline-flex"
+              aria-label="Account"
+            >
+              <i data-lucide="user" aria-hidden="true"></i>
+            </a>
+
+            <a
+              href="./wishlist.html"
+              class="morb-icon-btn"
+              aria-label="Wishlist"
+            >
+              <i data-lucide="heart" aria-hidden="true"></i>
+              <span class="morb-icon-badge" data-wishlist-count aria-hidden="true">0</span>
+            </a>
+
+            <a
+              href="./cart.html"
+              class="morb-icon-btn"
+              aria-label="Shopping Bag"
+            >
+              <i data-lucide="shopping-bag" aria-hidden="true"></i>
+              <span class="morb-icon-badge" data-bag-count aria-hidden="true">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Expandable Search Drawer -->
+    <div id="navbar-search-panel" class="morb-search-panel" aria-hidden="true">
+      <div class="morb-container">
+        <form id="navbar-search-form" class="morb-search-form" role="search">
+          <i data-lucide="search" class="w-4 h-4 text-gold shrink-0" aria-hidden="true"></i>
+          <label for="navbar-search-input" class="sr-only">Search Morbaani</label>
+          <input
+            id="navbar-search-input"
+            type="search"
+            class="morb-search-input"
+            placeholder="Search kurtis, Chanderi sets, Sanganeri prints..."
+          />
+          <button type="submit" class="btn btn--primary btn--sm">Search</button>
+          <button
+            type="button"
+            id="search-close"
+            class="morb-icon-btn"
+            aria-label="Close search"
+          >
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Backdrop & Panel -->
+  <div id="mobile-drawer-backdrop" class="morb-drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    id="mobile-drawer"
+    class="morb-mobile-drawer"
+    aria-label="Mobile Navigation"
+    aria-hidden="true"
+  >
+    <div class="morb-mobile-drawer__header">
+      <a href="./index.html" class="morb-brand-logo" aria-label="Morbaani Home">
+        <img src="./assets/logo/morbaani-logo.png" alt="Morbaani" />
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="morb-icon-btn"
+        aria-label="Close navigation menu"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="morb-mobile-drawer__body">
+      <ul class="morb-mobile-list">
+        <li class="morb-mobile-item">
+          <a href="./index.html" class="morb-mobile-link">Home</a>
+        </li>
+
+        <li class="morb-mobile-item">
+          <button
+            type="button"
+            class="morb-mobile-accordion-btn"
+            data-mobile-accordion
+            aria-expanded="false"
+            aria-controls="mobile-submenu-shop"
+          >
+            <span>Shop</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="mobile-submenu-shop" class="morb-mobile-submenu">
+            <a href="./shop.html">All Kurtis</a>
+            <a href="./shop.html?category=everyday-grace">Everyday Grace</a>
+            <a href="./shop.html?category=festive-muse">Festive Muse</a>
+            <a href="./shop.html?category=the-classics">The Classics</a>
+            <a href="./shop.html?category=pink-city-edit">Pink City Edit</a>
+            <a href="./index.html#new-arrivals">New Arrivals</a>
+          </div>
+        </li>
+
+        <li class="morb-mobile-item">
+          <button
+            type="button"
+            class="morb-mobile-accordion-btn"
+            data-mobile-accordion
+            aria-expanded="false"
+            aria-controls="mobile-submenu-collections"
+          >
+            <span>Collections</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="mobile-submenu-collections" class="morb-mobile-submenu">
+            <a href="./shop.html?category=everyday-grace">Everyday Grace</a>
+            <a href="./shop.html?category=festive-muse">Festive Muse</a>
+            <a href="./shop.html?category=the-classics">The Classics</a>
+            <a href="./shop.html?category=pink-city-edit">Pink City Edit</a>
+            <a href="./index.html#signature-collection">Signature Collection</a>
+          </div>
+        </li>
+
+        <li class="morb-mobile-item">
+          <a href="./about.html" class="morb-mobile-link">Our Story</a>
+        </li>
+
+        <li class="morb-mobile-item">
+          <a href="./contact.html" class="morb-mobile-link">Contact</a>
+        </li>
+      </ul>
+
+      <div class="mt-8 space-y-3">
+        <a href="./account.html" class="flex items-center gap-3 text-sm text-ink no-underline py-1.5">
+          <i data-lucide="user" class="w-4 h-4 text-wine" aria-hidden="true"></i>
+          <span>My Account</span>
+        </a>
+        <a href="./wishlist.html" class="flex items-center gap-3 text-sm text-ink no-underline py-1.5">
+          <i data-lucide="heart" class="w-4 h-4 text-wine" aria-hidden="true"></i>
+          <span id="mobile-wishlist-label">Wishlist (0)</span>
+        </a>
+        <a href="./cart.html" class="flex items-center gap-3 text-sm text-ink no-underline py-1.5">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-wine" aria-hidden="true"></i>
+          <span id="mobile-bag-label">Shopping Bag (0)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="morb-mobile-drawer__footer flex items-center justify-between">
+      <span class="font-script text-2xl text-wine">Soul of the Pink City</span>
+      <span class="text-[0.65rem] uppercase tracking-editorial text-ink/60">Jaipur</span>
+    </div>
+  </aside>
+
+  <main>
+    <section class="morb-pdp-section" id="pdp-root">
+      <div class="morb-container">
+        <nav class="morb-breadcrumbs" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="./shop.html">Shop</a>
+          <span aria-hidden="true">/</span>
+          <a id="pdp-crumb-collection" href="./shop.html">Collection</a>
+          <span aria-hidden="true">/</span>
+          <span id="pdp-crumb-title" class="text-wine">Product</span>
+        </nav>
+
+        <div class="morb-pdp-grid">
+          <!-- Left: Multi-Image Gallery -->
+          <div class="morb-pdp-gallery">
+            <div id="pdp-thumbs" class="morb-pdp-thumbs"></div>
+            <figure class="morb-pdp-main">
+              <img id="pdp-main-image" src="./assets/images/products/prod-01.jpg" alt="Morbaani Kurti" />
+            </figure>
+          </div>
+
+          <!-- Right: Product Info & Actions -->
+          <div>
+            <span id="pdp-badge" class="morb-product-badge static inline-block mb-3">New Arrival</span>
+            <h1 id="pdp-title" class="heading-1 mb-3">Gulabi Bagh Chanderi Kurti</h1>
+
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+              <span id="pdp-price" class="text-xl font-medium text-ink">&#8377;3,450</span>
+              <span id="pdp-original-price" class="hidden text-base text-ink/50 line-through"></span>
+              <span id="pdp-discount" class="hidden morb-discount-pill"></span>
+            </div>
+
+            <!-- Colour Selection -->
+            <div class="mb-6">
+              <p class="text-xs uppercase tracking-editorial text-ink/70 mb-2.5">
+                Colour: <span id="pdp-color-name" class="text-ink font-medium">Jaipur Blush</span>
+              </p>
+              <div id="pdp-colors" class="flex items-center gap-3"></div>
+            </div>
+
+            <!-- Size Selection + Size Guide -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between gap-4 mb-2.5">
+                <span class="text-xs uppercase tracking-editorial text-ink/70">Select Size</span>
+                <button
+                  type="button"
+                  id="size-guide-open"
+                  class="text-xs uppercase tracking-editorial text-wine bg-transparent border-0 cursor-pointer underline underline-offset-4"
+                >
+                  Size Guide
+                </button>
+              </div>
+              <div id="pdp-sizes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Quantity & Actions -->
+            <div class="flex flex-wrap items-center gap-4 mb-4">
+              <div class="morb-qty-control" aria-label="Quantity selector">
+                <button type="button" id="pdp-qty-minus" class="morb-qty-btn" aria-label="Decrease quantity">&minus;</button>
+                <span id="pdp-qty-value" class="morb-qty-value">1</span>
+                <button type="button" id="pdp-qty-plus" class="morb-qty-btn" aria-label="Increase quantity">&plus;</button>
+              </div>
+
+              <button type="button" id="pdp-add-bag" class="btn btn--primary btn--lg flex-1">
+                Add to Bag
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+              <button type="button" id="pdp-buy-now" class="btn btn--secondary w-full">
+                Buy Now (Demo)
+              </button>
+              <button type="button" id="pdp-wishlist-btn" class="btn btn--outline-wine w-full">
+                <i data-lucide="heart" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-pdp-wish-label>Add to Wishlist</span>
+              </button>
+            </div>
+
+            <!-- Description, Fabric & Care -->
+            <div class="morb-pdp-details-block">
+              <p class="text-overline text-overline--gold mb-2">Description</p>
+              <p id="pdp-description" class="text-editorial text-sm"></p>
+            </div>
+            <div class="morb-pdp-details-block">
+              <p class="text-overline text-overline--gold mb-2">Fabric Details</p>
+              <p id="pdp-fabric" class="text-editorial text-sm"></p>
+            </div>
+            <div class="morb-pdp-details-block">
+              <p class="text-overline text-overline--gold mb-2">Care Instructions</p>
+              <p id="pdp-care" class="text-editorial text-sm"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="morb-section morb-section--ivory">
+      <div class="morb-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-overline mb-2">Curated Pairings</p>
+            <h2 class="heading-2">You May Also Love</h2>
+          </div>
+          <a href="./shop.html" class="btn-link">
+            <span>View All Kurtis</span>
+            <span class="btn-link__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div id="related-products-grid" class="morb-product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Size Guide Modal -->
+    <div id="size-guide-modal" class="morb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sg-modal-title" aria-hidden="true">
+      <div class="morb-modal">
+        <div class="flex items-center justify-between border-b border-ink/15 pb-4 mb-5">
+          <div>
+            <p class="text-overline text-overline--gold mb-1">Garment Measurements</p>
+            <h2 id="sg-modal-title" class="heading-3">Morbaani Size Guide (Inches)</h2>
+          </div>
+          <button type="button" id="size-guide-close" class="morb-icon-btn" aria-label="Close size guide">
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <table class="morb-size-table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Bust</th>
+              <th>Waist</th>
+              <th>Hip</th>
+              <th>Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>XS</td><td>34&Prime;</td><td>28&Prime;</td><td>37&Prime;</td><td>44&Prime;</td></tr>
+            <tr><td>S</td><td>36&Prime;</td><td>30&Prime;</td><td>39&Prime;</td><td>44.5&Prime;</td></tr>
+            <tr><td>M</td><td>38&Prime;</td><td>32&Prime;</td><td>41&Prime;</td><td>45&Prime;</td></tr>
+            <tr><td>L</td><td>40&Prime;</td><td>34&Prime;</td><td>43&Prime;</td><td>45.5&Prime;</td></tr>
+            <tr><td>XL</td><td>42&Prime;</td><td>36&Prime;</td><td>45&Prime;</td><td>46&Prime;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Section 10: Luxury Multi-Column Footer -->
+  <footer id="site-footer" class="morb-footer">
+    <div class="morb-container morb-footer__main">
+      <div class="morb-motif-divider morb-footer__ornament" aria-hidden="true">
+        <span class="morb-motif-divider__emblem">
+          <svg width="48" height="18" viewBox="0 0 48 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 1L29 9L24 17L19 9L24 1Z" stroke="currentColor" stroke-width="1" />
+            <path d="M12 9L15.5 5.5L19 9L15.5 12.5L12 9Z" stroke="currentColor" stroke-width="1" />
+            <path d="M29 9L32.5 5.5L36 9L32.5 12.5L29 9Z" stroke="currentColor" stroke-width="1" />
+            <circle cx="24" cy="9" r="1.4" fill="currentColor" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="morb-footer-grid">
+        <div class="morb-footer-brand">
+          <a href="./index.html" class="morb-footer-logo" aria-label="Morbaani Back to Top">
+            <img src="./assets/logo/morbaani-logo.png" alt="Morbaani — Soul of the Pink City" />
+          </a>
+          <p class="morb-footer-tagline">Soul of the Pink City</p>
+          <p class="morb-footer-note">
+            Thoughtfully crafted Jaipur-inspired kurtis in breathable mulmul, handwoven Chanderi, and delicate block prints.
+          </p>
+          <div class="morb-footer-socials" aria-label="Social Media">
+            <a href="./index.html#instagram-gallery" class="morb-social-link" aria-label="Morbaani on Instagram">
+              <i data-lucide="instagram" aria-hidden="true"></i>
+            </a>
+            <a href="./index.html#customer-love" class="morb-social-link" aria-label="Morbaani Community Stories">
+              <i data-lucide="facebook" aria-hidden="true"></i>
+            </a>
+            <a href="./index.html#signature-collection" class="morb-social-link" aria-label="Morbaani Lookbook">
+              <i data-lucide="youtube" aria-hidden="true"></i>
+            </a>
+            <a href="./contact.html" class="morb-social-link" aria-label="Email Morbaani Atelier">
+              <i data-lucide="mail" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Shop</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./shop.html" class="morb-footer-link">All Kurtis</a></li>
+            <li><a href="./shop.html?category=everyday-grace" class="morb-footer-link">Everyday Grace</a></li>
+            <li><a href="./shop.html?category=festive-muse" class="morb-footer-link">Festive Muse</a></li>
+            <li><a href="./shop.html?category=the-classics" class="morb-footer-link">The Classics</a></li>
+            <li><a href="./shop.html?category=pink-city-edit" class="morb-footer-link">Pink City Edit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Collections &amp; Story</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./index.html#new-arrivals" class="morb-footer-link">New Arrivals</a></li>
+            <li><a href="./index.html#signature-collection" class="morb-footer-link">Signature Collection</a></li>
+            <li><a href="./about.html" class="morb-footer-link">About Us</a></li>
+            <li><a href="./index.html#jaipur-heritage" class="morb-footer-link">Jaipur Heritage</a></li>
+            <li><a href="./index.html#why-morbaani" class="morb-footer-link">Why Morbaani</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Customer Care</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./contact.html" class="morb-footer-link">Contact</a></li>
+            <li><a href="./info.html#faq" class="morb-footer-link">FAQ</a></li>
+            <li><a href="./info.html#shipping" class="morb-footer-link">Shipping Information</a></li>
+            <li><a href="./info.html#returns" class="morb-footer-link">Return Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="morb-footer-heading">Policies &amp; More</h3>
+          <ul class="morb-footer-list">
+            <li><a href="./info.html#privacy" class="morb-footer-link">Privacy Policy</a></li>
+            <li><a href="./info.html#terms" class="morb-footer-link">Terms and Conditions</a></li>
+            <li><a href="./index.html#customer-love" class="morb-footer-link">Customer Love</a></li>
+            <li><a href="./index.html#instagram-gallery" class="morb-footer-link">Life in Morbaani</a></li>
+            <li><a href="./style-guide.html" class="morb-footer-link">Design System</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="morb-footer-bottom">
+      <div class="morb-container morb-footer-bottom__inner">
+        <span>&copy; 2026 MORBAANI &middot; Soul of the Pink City. All rights reserved.</span>
+        <span>Crafted with Jaipur heritage &middot; Minimal Luxury Ethnic Wear</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feedback Toast -->
+  <div id="sg-toast" class="sg-toast" role="status" aria-live="polite"></div>
+
+  <!-- Lucide Minimal Icons, Catalog Data & Main JS -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./js/products.js" defer></script>
+  <script src="./js/demo-store.js" defer></script>
+  <script src="./js/motion.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

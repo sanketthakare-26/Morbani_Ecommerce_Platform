@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MORBAANI – Soul of the Pink City. Visual design system and brand style guide for Minimal Jaipur Luxury fashion."
+  />
+  <title>MORBAANI — Visual Design System &amp; Style Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Italianno&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tailwind.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body class="bg-ivory text-ink font-sans antialiased">
+
+  <header class="sg-header">
+    <div class="morb-container">
+      <div class="sg-header__inner flex items-center justify-between py-4 gap-6">
+        <a href="./index.html" class="flex items-center gap-4 no-underline">
+          <div class="h-12 flex items-center justify-center shrink-0">
+            <img src="./assets/logo/morbaani-logo.png" alt="Morbaani — Soul of the Pink City Logo" class="h-full w-auto object-contain" />
+          </div>
+          <div>
+            <p class="font-serif text-xl tracking-wide text-ink leading-none">MORBAANI</p>
+            <p class="text-[0.65rem] uppercase tracking-atelier text-wine mt-1">Design System Reference</p>
+          </div>
+        </a>
+
+        <nav aria-label="Design System Sections" class="sg-header__nav flex items-center gap-7">
+          <a href="#brand-overview" class="sg-nav-link is-active">Identity</a>
+          <a href="#palette" class="sg-nav-link">Palette</a>
+          <a href="#typography" class="sg-nav-link">Typography</a>
+          <a href="#buttons" class="sg-nav-link">Buttons</a>
+          <a href="#motifs-frames" class="sg-nav-link">Motifs &amp; Frames</a>
+          <a href="#spacing" class="sg-nav-link">Spacing</a>
+        </nav>
+
+        <a href="./index.html" class="btn-link">
+          <span>&larr; Homepage</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="brand-overview" class="morb-section morb-section--ivory">
+      <div class="morb-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-7" data-reveal>
+            <p class="text-overline mb-4">00 / Brand Architecture &amp; Visual Language</p>
+            <h1 class="heading-hero mb-6">Minimal Jaipur Luxury</h1>
+            <p class="text-script-accent mb-5">Soul of the Pink City</p>
+            <p class="text-editorial text-editorial--lg mb-8">
+              MORBAANI unites contemporary editorial restraint with subtle Rajasthani architectural grace.
+              Warm alabaster ivory, quiet hairline borders, antique brass gold, and heritage wine create
+              space for handloom silhouettes and craftsmanship to breathe.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t border-ink/15">
+              <div>
+                <p class="text-overline text-overline--gold mb-1">Aesthetic</p>
+                <p class="text-sm text-ink font-medium">Editorial &amp; Unhurried</p>
+              </div>
+              <div>
+                <p class="text-overline text-overline--gold mb-1">Heritage Cue</p>
+                <p class="text-sm text-ink font-medium">Jharokha Lines &amp; Zari Gold</p>
+              </div>
+              <div>
+                <p class="text-overline text-overline--gold mb-1">Surface Rule</p>
+                <p class="text-sm text-ink font-medium">Ivory First, Blush Selective</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5" data-reveal>
+            <div class="morb-card p-8 sm:p-10 text-center">
+              <p class="text-overline text-overline--gold mb-6">Official Brand Mark</p>
+              <div class="morb-frame--atelier bg-ivory p-8 mx-auto max-w-[300px]">
+                <img src="./assets/logo/morbaani-logo.png" alt="Morbaani Official Brand Logo" class="w-full h-auto mx-auto block" />
+              </div>
+              <p class="text-caption mt-6">
+                Source asset stored at <code class="text-wine">assets/logo/morbaani-logo.png</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="palette" class="morb-section morb-section--ivory border-t border-ink/10">
+      <div class="morb-container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
+          <div>
+            <p class="text-overline mb-3">01 / Colour System</p>
+            <h2 class="heading-1">Restrained Jaipur Palette</h2>
+          </div>
+          <p class="text-editorial text-sm">Click any swatch to copy its hex value.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#FAF6F0" data-colour-name="Primary Background">
+            <div class="sg-swatch__chip bg-ivory"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Warm Ivory</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#FAF6F0</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-bg-primary</code>
+            </div>
+          </article>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#F4E5E6" data-colour-name="Jaipur Blush">
+            <div class="sg-swatch__chip bg-blush"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Jaipur Blush</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#F4E5E6</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-bg-secondary</code>
+            </div>
+          </article>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#D98C9E" data-colour-name="Rose Pink">
+            <div class="sg-swatch__chip bg-rose"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Rose Pink</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#D98C9E</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-rose-pink</code>
+            </div>
+          </article>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#78364A" data-colour-name="Heritage Wine">
+            <div class="sg-swatch__chip bg-wine"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Heritage Wine</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#78364A</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-heritage-wine</code>
+            </div>
+          </article>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#B99A68" data-colour-name="Antique Gold">
+            <div class="sg-swatch__chip bg-gold"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Antique Gold</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#B99A68</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-antique-gold</code>
+            </div>
+          </article>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#302A29" data-colour-name="Charcoal Ink">
+            <div class="sg-swatch__chip bg-ink"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Charcoal Ink</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#302A29</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-text-dark</code>
+            </div>
+          </article>
+          <article class="morb-card sg-swatch" tabindex="0" role="button" data-copy-hex="#FFFFFF" data-colour-name="Pure White">
+            <div class="sg-swatch__chip bg-pure"></div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-serif text-xl text-ink">Pure White</h3>
+                <span class="text-xs font-medium tracking-wider text-wine">#FFFFFF</span>
+              </div>
+              <code class="text-[0.7rem] text-ink/60 block">--color-white</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="typography" class="morb-section morb-section--blush border-y border-ink/10">
+      <div class="morb-container">
+        <p class="text-overline mb-3">02 / Editorial Typography</p>
+        <h2 class="heading-1 mb-10">Three-Voice Type System</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 morb-card p-8 sm:p-10 space-y-6">
+            <p class="text-overline">Display Serif &middot; Cormorant Garamond</p>
+            <p class="heading-hero">Woven in Light &amp; Heritage</p>
+            <hr class="morb-rule" />
+            <p class="heading-1">The Chanderi Festive Edit</p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="morb-card p-8">
+              <p class="text-overline mb-3">UI &amp; Body &middot; DM Sans</p>
+              <p class="text-editorial">Breathable mulmul, hand-dyed rosewater cotton, and refined zari borders.</p>
+            </div>
+            <div class="morb-card p-8">
+              <p class="text-overline mb-3">Decorative Script &middot; Italianno</p>
+              <p class="text-script-accent">Soul of the Pink City</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buttons" class="morb-section morb-section--ivory">
+      <div class="morb-container">
+        <p class="text-overline mb-3">03 / Interactive Controls</p>
+        <h2 class="heading-1 mb-8">Buttons &amp; Links</h2>
+        <div class="morb-card p-8 sg-button-row flex flex-wrap items-center gap-4">
+          <button type="button" class="btn btn--primary">Explore Collection</button>
+          <button type="button" class="btn btn--secondary">Add to Bag</button>
+          <button type="button" class="btn btn--outline-wine">View Lookbook</button>
+          <button type="button" class="btn btn--outline-gold">Book Atelier Visit</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="motifs-frames" class="morb-section morb-section--white border-t border-ink/10">
+      <div class="morb-container">
+        <p class="text-overline mb-3">04 / Motifs &amp; Frames</p>
+        <h2 class="heading-1 mb-8">Jaipur Architectural Hairlines</h2>
+        <div class="morb-motif-divider" aria-hidden="true">
+          <span class="morb-motif-divider__emblem">
+            <svg width="52" height="20" viewBox="0 0 52 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 2L31 10L26 18L21 10L26 2Z" stroke="currentColor" stroke-width="1" />
+              <path d="M2 10H12M40 10H50" stroke="currentColor" stroke-width="1" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="spacing" class="morb-section morb-section--ivory border-t border-ink/10">
+      <div class="morb-container">
+        <p class="text-overline mb-3">05 / Whitespace &amp; Rhythm</p>
+        <h2 class="heading-1 mb-6">Container &amp; Section Tokens</h2>
+        <p class="text-editorial">Defined in <code class="text-wine">css/style.css</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="sg-toast" class="sg-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./js/products.js" defer></script>
+  <script src="./js/demo-store.js" defer></script>
+  <script src="./js/motion.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

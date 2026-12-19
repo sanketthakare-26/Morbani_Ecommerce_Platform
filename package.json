@@ -1,0 +1,15 @@
+{
+  "name": "morbaani-frontend",
+  "version": "1.0.0",
+  "description": "MORBAANI – Soul of the Pink City. Minimal Jaipur Luxury fashion e-commerce frontend.",
+  "private": true,
+  "scripts": {
+    "build:css": "npx tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
+    "watch:css": "npx tailwindcss -i ./src/input.css -o ./css/tailwind.css --watch",
+    "serve": "node scripts/dev-server.mjs",
+    "dev": "node scripts/dev-server.mjs --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
