@@ -19,7 +19,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "morbaani_jaipur_luxury_secret_2026
 
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 function slugify(text) {
   return String(text || "")
