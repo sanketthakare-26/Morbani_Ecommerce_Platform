@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORBAANI — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tailwind.css" />
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: #FAF6F0;
+      color: #2B2523;
+    }
+    .font-serif-display {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+    .low-stock-row {
+      background-color: #FEF2F2 !important;
+      border-left: 4px solid #DC2626 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Login Gate -->
+  <div id="login-gate" class="min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md bg-white border border-[#E8DFD5] p-8 shadow-sm">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#78364A] font-semibold mb-2">MORBAANI • Jaipur</p>
+        <h1 class="font-serif-display text-3xl text-[#2B2523]">Admin Panel</h1>
+        <p class="text-sm text-[#6E645F] mt-2">Restricted access. Sign in with your admin credentials.</p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-5">
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1.5" for="login-email">Admin Email</label>
+          <input id="login-email" type="email" required placeholder="example@gmail.com"
+            class="w-full px-3.5 py-2.5 border border-[#D8CEC3] bg-[#FAF6F0]/40 text-sm focus:outline-none focus:border-[#78364A]" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1.5" for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••••"
+            class="w-full px-3.5 py-2.5 border border-[#D8CEC3] bg-[#FAF6F0]/40 text-sm focus:outline-none focus:border-[#78364A]" />
+        </div>
+        <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 px-3 py-2"></p>
+        <button type="submit"
+          class="w-full py-3 bg-[#78364A] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#5E2839] transition">
+          Sign In to Admin Panel
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#EFE7DE] text-center">
+        <a href="./index.html" class="text-xs text-[#78364A] hover:underline uppercase tracking-wider">← Back to User Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-dashboard" class="hidden min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="bg-white border-b border-[#E8DFD5] sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <a href="./index.html" class="font-serif-display text-2xl tracking-wide text-[#2B2523]">MORBAANI</a>
+          <span class="text-[11px] uppercase tracking-[0.2em] px-2.5 py-1 bg-[#78364A]/10 text-[#78364A] font-semibold">Admin Panel</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="admin-email-badge" class="hidden sm:inline text-xs text-[#6E645F]"></span>
+          <a href="./shop.html" target="_blank" class="text-xs uppercase tracking-wider text-[#2B2523] hover:text-[#78364A] font-medium">View Store ↗</a>
+          <button id="logout-btn" class="text-xs uppercase tracking-wider px-3 py-1.5 border border-[#D8CEC3] hover:border-[#78364A] hover:text-[#78364A] transition">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8">
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-[#E8DFD5] p-5">
+          <p class="text-xs uppercase tracking-wider text-[#6E645F]">Total Products</p>
+          <p id="stat-products" class="font-serif-display text-3xl mt-1">0</p>
+        </div>
+        <div class="bg-white border border-[#E8DFD5] p-5">
+          <p class="text-xs uppercase tracking-wider text-[#6E645F]">Total Sales</p>
+          <p id="stat-sales" class="font-serif-display text-3xl mt-1 text-[#78364A]">₹0</p>
+        </div>
+        <div class="bg-white border border-[#E8DFD5] p-5">
+          <p class="text-xs uppercase tracking-wider text-[#6E645F]">Total Orders</p>
+          <p id="stat-orders" class="font-serif-display text-3xl mt-1">0</p>
+        </div>
+        <div id="stat-low-stock-card" class="bg-white border border-[#E8DFD5] p-5">
+          <p class="text-xs uppercase tracking-wider text-[#6E645F]">Low Stock Alerts</p>
+          <p id="stat-low-stock" class="font-serif-display text-3xl mt-1 text-red-600">0</p>
+        </div>
+      </section>
+
+      <!-- Low Stock Red Alert Banner -->
+      <section id="low-stock-banner" class="hidden bg-red-50 border border-red-300 p-4">
+        <div class="flex items-start gap-3">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold shrink-0">!</span>
+          <div>
+            <h2 class="text-sm font-semibold text-red-800">Low Stock Alert — Immediate Restock Recommended</h2>
+            <p id="low-stock-list" class="text-xs text-red-700 mt-1"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <div class="border-b border-[#E8DFD5] flex gap-6">
+        <button data-tab="products" class="tab-btn pb-3 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 border-[#78364A] text-[#78364A]">
+          Products & Inventory
+        </button>
+        <button data-tab="orders" class="tab-btn pb-3 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 border-transparent text-[#6E645F] hover:text-[#2B2523]">
+          Sales & Orders
+        </button>
+      </div>
+
+      <!-- Products Tab -->
+      <section id="tab-products" class="space-y-8">
+        <!-- Add / Edit Product Form -->
+        <div class="bg-white border border-[#E8DFD5] p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h2 id="form-title" class="font-serif-display text-xl">Add New Product</h2>
+            <button id="reset-form-btn" type="button" class="hidden text-xs uppercase tracking-wider text-[#78364A] hover:underline">Cancel Edit</button>
+          </div>
+          <form id="product-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <input type="hidden" id="prod-edit-id" />
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Product Name *</label>
+              <input id="prod-name" type="text" required placeholder="e.g. Gulabi Bagh Chanderi Kurti"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Price (₹) *</label>
+              <input id="prod-price" type="number" min="0" required placeholder="3450"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Original Price (₹)</label>
+              <input id="prod-original-price" type="number" min="0" placeholder="4100 (optional)"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-2">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Product Image URL *</label>
+              <input id="prod-image" type="text" required placeholder="https://... or ./assets/images/products/prod-01.jpg"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Hover Image URL</label>
+              <input id="prod-hover-image" type="text" placeholder="Optional second image URL"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Stock Quantity *</label>
+              <input id="prod-stock" type="number" min="0" required value="15"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Low Stock Alert Threshold</label>
+              <input id="prod-threshold" type="number" min="0" value="5"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Category</label>
+              <select id="prod-category" class="w-full px-3 py-2 border border-[#D8CEC3] text-sm bg-white focus:outline-none focus:border-[#78364A]">
+                <option value="new-arrivals">New Arrivals</option>
+                <option value="festive">Festive</option>
+                <option value="everyday">Everyday</option>
+                <option value="silk-edit">Silk Edit</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Collection Name</label>
+              <input id="prod-collection" type="text" value="Festive Muse"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Badge</label>
+              <input id="prod-badge" type="text" placeholder="New Arrival / Bestseller"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Sizes (comma separated)</label>
+              <input id="prod-sizes" type="text" value="XS, S, M, L, XL"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Description</label>
+              <textarea id="prod-description" rows="2" placeholder="Product description..."
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]"></textarea>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3 flex items-center gap-4">
+              <button type="submit" id="save-product-btn"
+                class="px-6 py-2.5 bg-[#78364A] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#5E2839] transition">
+                Save Product
+              </button>
+              <span id="form-status" class="text-xs text-[#6E645F]"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="bg-white border border-[#E8DFD5] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E8DFD5] flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif-display text-xl">Product Inventory</h2>
+            <p class="text-xs text-[#6E645F]">Products at or below threshold are marked in <span class="text-red-600 font-semibold">RED</span>.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FAF6F0] border-b border-[#E8DFD5] text-[11px] uppercase tracking-wider text-[#6E645F]">
+                  <th class="py-3 px-4">Product</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Price</th>
+                  <th class="py-3 px-4">Stock</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body" class="divide-y divide-[#EFE7DE] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" class="hidden">
+        <div class="bg-white border border-[#E8DFD5] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E8DFD5]">
+            <h2 class="font-serif-display text-xl">Customer Orders & Sales</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FAF6F0] border-b border-[#E8DFD5] text-[11px] uppercase tracking-wider text-[#6E645F]">
+                  <th class="py-3 px-4">Order #</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Items</th>
+                  <th class="py-3 px-4">Total</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Date</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" class="divide-y divide-[#EFE7DE] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/admin.js"></script>
+</body>
+</html>
