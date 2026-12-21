@@ -114,8 +114,14 @@
         <button data-tab="products" class="tab-btn pb-3 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 border-[#78364A] text-[#78364A]">
           Products & Inventory
         </button>
+        <button data-tab="categories" class="tab-btn pb-3 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 border-transparent text-[#6E645F] hover:text-[#2B2523]">
+          Manage Categories
+        </button>
         <button data-tab="orders" class="tab-btn pb-3 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 border-transparent text-[#6E645F] hover:text-[#2B2523]">
           Sales & Orders
+        </button>
+        <button data-tab="payments" class="tab-btn pb-3 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 border-transparent text-[#6E645F] hover:text-[#2B2523]">
+          Manage Payments
         </button>
       </div>
 
@@ -173,12 +179,9 @@
             </div>
 
             <div>
-              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Category</label>
-              <select id="prod-category" class="w-full px-3 py-2 border border-[#D8CEC3] text-sm bg-white focus:outline-none focus:border-[#78364A]">
-                <option value="new-arrivals">New Arrivals</option>
-                <option value="festive">Festive</option>
-                <option value="everyday">Everyday</option>
-                <option value="silk-edit">Silk Edit</option>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Category *</label>
+              <select id="prod-category" required class="w-full px-3 py-2 border border-[#D8CEC3] text-sm bg-white focus:outline-none focus:border-[#78364A]">
+                <option value="">Loading categories...</option>
               </select>
             </div>
 
@@ -240,6 +243,87 @@
         </div>
       </section>
 
+      <!-- Categories Tab -->
+      <section id="tab-categories" class="hidden space-y-8">
+        <!-- Add / Edit Category Form -->
+        <div class="bg-white border border-[#E8DFD5] p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h2 id="cat-form-title" class="font-serif-display text-xl">Add New Category</h2>
+            <button id="cat-reset-form-btn" type="button" class="hidden text-xs uppercase tracking-wider text-[#78364A] hover:underline">Cancel Edit</button>
+          </div>
+          <form id="category-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <input type="hidden" id="cat-edit-id" />
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Category Name *</label>
+              <input id="cat-name" type="text" required placeholder="e.g. Festive Muse"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Slug (URL key)</label>
+              <input id="cat-slug" type="text" placeholder="e.g. festive-muse (auto if empty)"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Tag / Subtitle</label>
+              <input id="cat-tag" type="text" placeholder="e.g. Breathable Cotton"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Category Image URL *</label>
+              <input id="cat-image" type="text" required placeholder="https://..."
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Display Order</label>
+              <input id="cat-order" type="number" min="0" value="0"
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]" />
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3">
+              <label class="block text-xs uppercase tracking-wider font-semibold text-[#4A423F] mb-1">Description</label>
+              <textarea id="cat-description" rows="2" placeholder="Short description shown on the User Panel..."
+                class="w-full px-3 py-2 border border-[#D8CEC3] text-sm focus:outline-none focus:border-[#78364A]"></textarea>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3 flex items-center gap-4">
+              <button type="submit"
+                class="px-6 py-2.5 bg-[#78364A] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#5E2839] transition">
+                Save Category
+              </button>
+              <span id="cat-form-status" class="text-xs text-[#6E645F]"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Categories Table -->
+        <div class="bg-white border border-[#E8DFD5] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E8DFD5] flex items-center justify-between">
+            <h2 class="font-serif-display text-xl">Categories on User Panel</h2>
+            <p class="text-xs text-[#6E645F]">Changes appear live on the storefront Collections section.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FAF6F0] border-b border-[#E8DFD5] text-[11px] uppercase tracking-wider text-[#6E645F]">
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Slug</th>
+                  <th class="py-3 px-4">Tag</th>
+                  <th class="py-3 px-4">Description</th>
+                  <th class="py-3 px-4">Order</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categories-table-body" class="divide-y divide-[#EFE7DE] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- Orders Tab -->
       <section id="tab-orders" class="hidden">
         <div class="bg-white border border-[#E8DFD5] overflow-hidden">
@@ -259,6 +343,57 @@
                 </tr>
               </thead>
               <tbody id="orders-table-body" class="divide-y divide-[#EFE7DE] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- Payments Tab -->
+      <section id="tab-payments" class="hidden space-y-6">
+        <!-- Payment Summary Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white border border-[#E8DFD5] p-5">
+            <p class="text-xs uppercase tracking-wider text-[#6E645F]">Collected (Paid)</p>
+            <p id="pay-stat-paid" class="font-serif-display text-2xl mt-1 text-emerald-700">₹0</p>
+          </div>
+          <div class="bg-white border border-[#E8DFD5] p-5">
+            <p class="text-xs uppercase tracking-wider text-[#6E645F]">Pending Payments</p>
+            <p id="pay-stat-pending" class="font-serif-display text-2xl mt-1 text-amber-700">₹0</p>
+          </div>
+          <div class="bg-white border border-[#E8DFD5] p-5">
+            <p class="text-xs uppercase tracking-wider text-[#6E645F]">Refunded / Failed</p>
+            <p id="pay-stat-refunded" class="font-serif-display text-2xl mt-1 text-red-600">₹0</p>
+          </div>
+        </div>
+
+        <!-- Payments Table -->
+        <div class="bg-white border border-[#E8DFD5] overflow-hidden">
+          <div class="px-6 py-4 border-b border-[#E8DFD5] flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif-display text-xl">Payment Transactions</h2>
+            <div class="flex items-center gap-2">
+              <label for="payment-status-filter" class="text-xs uppercase tracking-wider text-[#6E645F]">Filter:</label>
+              <select id="payment-status-filter" class="px-3 py-1.5 border border-[#D8CEC3] text-xs bg-white focus:outline-none focus:border-[#78364A]">
+                <option value="all">All Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+                <option value="Refunded">Refunded</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#FAF6F0] border-b border-[#E8DFD5] text-[11px] uppercase tracking-wider text-[#6E645F]">
+                  <th class="py-3 px-4">Order #</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Amount</th>
+                  <th class="py-3 px-4">Method</th>
+                  <th class="py-3 px-4">Transaction ID</th>
+                  <th class="py-3 px-4">Payment Status</th>
+                  <th class="py-3 px-4">Date</th>
+                </tr>
+              </thead>
+              <tbody id="payments-table-body" class="divide-y divide-[#EFE7DE] text-sm"></tbody>
             </table>
           </div>
         </div>

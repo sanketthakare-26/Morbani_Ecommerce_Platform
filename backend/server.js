@@ -9,6 +9,7 @@ const vm = require("vm");
 
 const Product = require("./models/Product");
 const Order = require("./models/Order");
+const Category = require("./models/Category");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -203,6 +204,75 @@ app.delete("/api/products/:id", requireAdmin, async (req, res) => {
   }
 });
 
+// --- Categories API ---
+app.get("/api/categories", async (req, res) => {
+  try {
+    const categories = await Category.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
+    res.json(categories);
+  } catch {
+    res.status(500).json({ error: "Failed to fetch categories." });
+  }
+});
+
+app.post("/api/categories", requireAdmin, async (req, res) => {
+  try {
+    const body = req.body || {};
+    if (!body.name || !body.image) {
+      return res.status(400).json({ error: "Category name and image URL are required." });
+    }
+    const baseSlug = slugify(body.slug || body.name) || `category-${Date.now()}`;
+    const existing = await Category.findOne({ slug: baseSlug });
+    const finalSlug = existing ? `${baseSlug}-${Date.now().toString().slice(-4)}` : baseSlug;
+
+    const category = await Category.create({
+      slug: finalSlug,
+      name: body.name.trim(),
+      tag: (body.tag || "").trim(),
+      description: (body.description || "").trim(),
+      image: body.image.trim(),
+      sortOrder: Number(body.sortOrder ?? 0),
+    });
+    res.status(201).json(category);
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Failed to create category." });
+  }
+});
+
+app.put("/api/categories/:id", requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const query = mongoose.Types.ObjectId.isValid(id)
+      ? { $or: [{ _id: id }, { slug: id }] }
+      : { slug: id };
+    const body = { ...(req.body || {}) };
+    if (body.slug) {
+      body.slug = slugify(body.slug);
+    }
+    const updated = await Category.findOneAndUpdate(query, body, {
+      new: true,
+      runValidators: true,
+    });
+    if (!updated) return res.status(404).json({ error: "Category not found." });
+    res.json(updated);
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Failed to update category." });
+  }
+});
+
+app.delete("/api/categories/:id", requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const query = mongoose.Types.ObjectId.isValid(id)
+      ? { $or: [{ _id: id }, { slug: id }] }
+      : { slug: id };
+    const deleted = await Category.findOneAndDelete(query);
+    if (!deleted) return res.status(404).json({ error: "Category not found." });
+    res.json({ message: "Category deleted.", slug: deleted.slug });
+  } catch {
+    res.status(500).json({ error: "Failed to delete category." });
+  }
+});
+
 // --- Orders / Sales API ---
 app.post("/api/orders", async (req, res) => {
   try {
@@ -251,6 +321,10 @@ app.post("/api/orders", async (req, res) => {
       subtotal,
       deliveryFee,
       total,
+      paymentMethod: req.body.paymentMethod || "UPI",
+      paymentStatus: req.body.paymentStatus || "Pending",
+      transactionId: req.body.transactionId || "",
+      paidAt: req.body.paymentStatus === "Paid" ? new Date() : null,
       status: "Pending",
     });
 
@@ -281,6 +355,28 @@ app.patch("/api/orders/:id/status", requireAdmin, async (req, res) => {
     res.json(order);
   } catch (err) {
     res.status(400).json({ error: err.message || "Failed to update order status." });
+  }
+});
+
+app.patch("/api/orders/:id/payment", requireAdmin, async (req, res) => {
+  try {
+    const { paymentStatus, paymentMethod, transactionId } = req.body || {};
+    const update = {};
+    if (paymentStatus) {
+      update.paymentStatus = paymentStatus;
+      update.paidAt = paymentStatus === "Paid" ? new Date() : null;
+    }
+    if (paymentMethod) update.paymentMethod = paymentMethod;
+    if (transactionId !== undefined) update.transactionId = String(transactionId).trim();
+
+    const order = await Order.findByIdAndUpdate(req.params.id, update, {
+      new: true,
+      runValidators: true,
+    });
+    if (!order) return res.status(404).json({ error: "Order not found." });
+    res.json(order);
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Failed to update payment details." });
   }
 });
 

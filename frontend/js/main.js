@@ -1224,7 +1224,8 @@ const MORBAANI = (() => {
       query: (params.get("q") || "").trim()
     };
 
-    if (!COLLECTION_META[state.category]) state.category = "all";
+    // Allow dynamic admin-created category slugs from URL
+    if (!state.category) state.category = "all";
 
     const titleEl = document.getElementById("shop-heading");
     const descEl = document.getElementById("shop-desc");
@@ -1288,7 +1289,13 @@ const MORBAANI = (() => {
       document.title = `MORBAANI — ${state.query ? "Search" : meta.title}`;
 
       let list = products.filter((item) => {
-        if (state.category !== "all" && item.collectionSlug !== state.category) return false;
+        if (
+          state.category !== "all" &&
+          item.collectionSlug !== state.category &&
+          !(Array.isArray(item.category) && item.category.includes(state.category))
+        ) {
+          return false;
+        }
         if (state.price === "under-2500" && item.price >= 2500) return false;
         if (state.price === "2500-3500" && (item.price < 2500 || item.price > 3500)) return false;
         if (state.price === "above-3500" && item.price <= 3500) return false;
@@ -2048,9 +2055,220 @@ const MORBAANI = (() => {
     initAccountPage();
     initSwatchCopy();
     initScrollSpy();
+    initUnifiedUserNav();
+    initDynamicCategories();
     if (!motionHandledScroll) {
       initRevealAnimations();
     }
+  }
+
+  async function initDynamicCategories() {
+    try {
+      const res = await fetch("/api/categories");
+      if (!res.ok) return;
+      const categories = await res.json();
+      if (!Array.isArray(categories)) return;
+
+      // 1. Update #collections grid on index.html
+      const collectionsGrid = document.querySelector("#collections .morb-collections-grid");
+      if (collectionsGrid) {
+        if (categories.length === 0) {
+          collectionsGrid.innerHTML = `<p class="text-sm text-ink/60 py-8">No collections added yet. Add collections from the Admin Panel.</p>`;
+          return;
+        }
+        const leftItems = [];
+        const rightItems = [];
+        categories.forEach((cat, idx) => {
+          if (idx % 2 === 0) leftItems.push({ cat, num: idx + 1 });
+          else rightItems.push({ cat, num: idx + 1 });
+        });
+
+        const renderCard = ({ cat, num }, idxInCol, isRightCol) => {
+          const indexStr = String(num).padStart(2, "0");
+          const mediaClass =
+            (!isRightCol && idxInCol % 2 === 0) || (isRightCol && idxInCol % 2 === 1)
+              ? "morb-collection-media--tall"
+              : "morb-collection-media--wide";
+          return `
+            <a href="./shop.html?category=${encodeURIComponent(cat.slug)}" class="morb-collection-card">
+              <figure class="morb-collection-media ${mediaClass}">
+                <img src="${cat.image}" alt="${cat.name}" />
+              </figure>
+              <div class="morb-collection-body">
+                <div class="morb-collection-meta">
+                  <span class="morb-collection-index">${indexStr}</span>
+                  <span class="morb-collection-tag">${cat.tag || "Collection"}</span>
+                </div>
+                <h3 class="morb-collection-title">${cat.name}</h3>
+                <p class="morb-collection-desc">${cat.description || ""}</p>
+                <span class="morb-collection-cta">
+                  <span>Explore Collection</span>
+                  <span class="morb-collection-cta__arrow" aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+          `;
+        };
+
+        collectionsGrid.innerHTML = `
+          <div class="morb-collections-col">
+            ${leftItems.map((item, i) => renderCard(item, i, false)).join("")}
+          </div>
+          <div class="morb-collections-col morb-collections-col--staggered">
+            ${rightItems.map((item, i) => renderCard(item, i, true)).join("")}
+          </div>
+        `;
+      }
+
+      // 2. Append any new categories to shop.html filter radios
+      ["filter-cat-desktop", "filter-cat-mobile"].forEach((radioName) => {
+        const firstInput = document.querySelector(`input[name="${radioName}"]`);
+        const container = firstInput ? firstInput.closest("div") : null;
+        if (!container) return;
+
+        categories.forEach((cat) => {
+          const exists = container.querySelector(`input[value="${cat.slug}"]`);
+          if (!exists) {
+            const label = document.createElement("label");
+            label.className = "morb-filter-radio";
+            label.innerHTML = `<input type="radio" name="${radioName}" value="${cat.slug}" /> <span>${cat.name}</span>`;
+            container.appendChild(label);
+          }
+        });
+      });
+    } catch {
+      // Keep static fallback if offline
+    }
+  }
+
+  function initUnifiedUserNav() {
+    const navbar = document.getElementById("site-navbar");
+    if (!navbar) return;
+
+    const MENU_ITEMS = [
+      {
+        key: "home",
+        label: "Home",
+        mobileLabel: "Home",
+        href: "./index.html",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>'
+      },
+      {
+        key: "category",
+        label: "Category",
+        mobileLabel: "Category",
+        href: "./shop.html",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
+      },
+      {
+        key: "orders",
+        label: "My Order",
+        mobileLabel: "My Order",
+        href: "./account.html#orders",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
+      },
+      {
+        key: "contact",
+        label: "Contact",
+        mobileLabel: "Contact",
+        href: "./contact.html",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+      },
+      {
+        key: "account",
+        label: "Account / My Profile",
+        mobileLabel: "Account",
+        href: "./account.html",
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'
+      }
+    ];
+
+    function getActiveKey() {
+      const path = (window.location.pathname || "").toLowerCase();
+      const hash = (window.location.hash || "").toLowerCase();
+      if (path.endsWith("shop.html") || path.endsWith("product.html")) return "category";
+      if (path.endsWith("contact.html")) return "contact";
+      if (path.endsWith("account.html")) {
+        return hash === "#orders" ? "orders" : "account";
+      }
+      if (path.endsWith("cart.html")) return "orders";
+      if (path.endsWith("index.html") || path.endsWith("/") || path === "") return "home";
+      return "";
+    }
+
+    function updateActiveLinks() {
+      const activeKey = getActiveKey();
+      document.querySelectorAll("[data-unified-nav-key]").forEach((el) => {
+        el.classList.toggle("is-active", el.getAttribute("data-unified-nav-key") === activeKey);
+      });
+    }
+
+    // 1. Desktop single-line menu bar inline with left-aligned logo (excludes Account/My Profile)
+    const navbarInner = navbar.querySelector(".morb-navbar__inner");
+    const desktopMenuItems = MENU_ITEMS.filter((item) => item.key !== "account");
+
+    if (navbarInner && !navbarInner.querySelector(".morb-subnav")) {
+      const subnav = document.createElement("nav");
+      subnav.className = "morb-subnav";
+      subnav.setAttribute("aria-label", "Primary Menu");
+
+      const inner = document.createElement("div");
+      inner.className = "morb-subnav__inner";
+      inner.innerHTML = desktopMenuItems
+        .map(
+          (item) =>
+            `<a href="${item.href}" class="morb-subnav__link" data-unified-nav-key="${item.key}">${item.label}</a>`
+        )
+        .join("");
+
+      subnav.appendChild(inner);
+      const rightActions = navbarInner.querySelector(".morb-navbar__right");
+      if (rightActions) {
+        navbarInner.insertBefore(subnav, rightActions);
+      } else {
+        navbarInner.appendChild(subnav);
+      }
+    }
+
+    // 2. Mobile Flipkart-style fixed bottom navigation bar
+    if (!document.querySelector(".morb-mobile-bottom-nav")) {
+      const bottomNav = document.createElement("nav");
+      bottomNav.className = "morb-mobile-bottom-nav";
+      bottomNav.setAttribute("aria-label", "Mobile Bottom Navigation");
+      bottomNav.innerHTML = MENU_ITEMS.map(
+        (item) =>
+          `<a href="${item.href}" class="morb-mobile-bottom-nav__item" data-unified-nav-key="${item.key}">${item.icon}<span>${item.mobileLabel}</span></a>`
+      ).join("");
+
+      document.body.appendChild(bottomNav);
+    }
+
+    updateActiveLinks();
+    window.addEventListener("hashchange", updateActiveLinks);
+
+    // 3. Smoothly minimize header & menu bar on scroll (stays visible, no flicker)
+    let ticking = false;
+
+    function handleNavScroll() {
+      const currentY = window.scrollY || 0;
+      if (currentY > 60) {
+        navbar.classList.add("is-minimized");
+      } else if (currentY < 25) {
+        navbar.classList.remove("is-minimized");
+      }
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(handleNavScroll);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
   }
 
   return { init };

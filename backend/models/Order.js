@@ -23,6 +23,18 @@ const orderSchema = new mongoose.Schema(
     subtotal: { type: Number, required: true },
     deliveryFee: { type: Number, default: 0 },
     total: { type: Number, required: true },
+    paymentMethod: {
+      type: String,
+      enum: ["UPI", "Card", "NetBanking", "COD"],
+      default: "UPI",
+    },
+    paymentStatus: {
+      type: String,
+      enum: ["Pending", "Paid", "Failed", "Refunded"],
+      default: "Pending",
+    },
+    transactionId: { type: String, default: "", trim: true },
+    paidAt: { type: Date, default: null },
     status: {
       type: String,
       enum: ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"],

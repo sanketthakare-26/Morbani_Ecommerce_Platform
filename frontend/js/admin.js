@@ -17,8 +17,17 @@
   const formStatus = document.getElementById("form-status");
   const productsTableBody = document.getElementById("products-table-body");
   const ordersTableBody = document.getElementById("orders-table-body");
+  const categoryForm = document.getElementById("category-form");
+  const catFormTitle = document.getElementById("cat-form-title");
+  const catResetFormBtn = document.getElementById("cat-reset-form-btn");
+  const catFormStatus = document.getElementById("cat-form-status");
+  const categoriesTableBody = document.getElementById("categories-table-body");
+  const paymentsTableBody = document.getElementById("payments-table-body");
+  const paymentStatusFilter = document.getElementById("payment-status-filter");
 
   let allProducts = [];
+  let allCategories = [];
+  let allOrders = [];
 
   function getToken() {
     return localStorage.getItem(TOKEN_KEY) || "";
@@ -120,12 +129,14 @@
       btn.classList.remove("border-transparent", "text-[#6E645F]");
 
       document.getElementById("tab-products").classList.toggle("hidden", target !== "products");
+      document.getElementById("tab-categories").classList.toggle("hidden", target !== "categories");
       document.getElementById("tab-orders").classList.toggle("hidden", target !== "orders");
+      document.getElementById("tab-payments").classList.toggle("hidden", target !== "payments");
     });
   });
 
   async function loadDashboardData() {
-    await Promise.all([loadStats(), loadProducts(), loadOrders()]);
+    await Promise.all([loadStats(), loadProducts(), loadCategories(), loadOrders()]);
   }
 
   async function loadStats() {
@@ -219,8 +230,8 @@
     document.getElementById("prod-hover-image").value = p.hoverImage || "";
     document.getElementById("prod-stock").value = p.stock ?? 15;
     document.getElementById("prod-threshold").value = p.lowStockThreshold ?? 5;
-    document.getElementById("prod-category").value = (p.category && p.category[0]) || "new-arrivals";
-    document.getElementById("prod-collection").value = p.collectionName || "Festive Muse";
+    document.getElementById("prod-category").value = p.collectionSlug || (p.category && p.category[0]) || "";
+    document.getElementById("prod-collection").value = p.collectionName || "";
     document.getElementById("prod-badge").value = p.badge || "";
     document.getElementById("prod-sizes").value = (p.sizes || ["XS", "S", "M", "L", "XL"]).join(", ");
     document.getElementById("prod-description").value = p.description || "";
@@ -257,6 +268,13 @@
     formStatus.textContent = "Saving...";
 
     const editId = document.getElementById("prod-edit-id").value;
+    const selectedSlug = document.getElementById("prod-category").value;
+    const selectedCat = allCategories.find((c) => c.slug === selectedSlug);
+    if (!selectedSlug) {
+      formStatus.textContent = "Error: Please add and select a category first.";
+      return;
+    }
+
     const payload = {
       name: document.getElementById("prod-name").value.trim(),
       price: Number(document.getElementById("prod-price").value),
@@ -267,8 +285,11 @@
       hoverImage: document.getElementById("prod-hover-image").value.trim(),
       stock: Number(document.getElementById("prod-stock").value),
       lowStockThreshold: Number(document.getElementById("prod-threshold").value),
-      category: [document.getElementById("prod-category").value],
-      collectionName: document.getElementById("prod-collection").value.trim() || "Festive Muse",
+      category: [selectedSlug],
+      collectionSlug: selectedSlug,
+      collectionName:
+        document.getElementById("prod-collection").value.trim() ||
+        (selectedCat ? selectedCat.name : selectedSlug),
       badge: document.getElementById("prod-badge").value.trim(),
       sizes: document
         .getElementById("prod-sizes")
@@ -303,12 +324,15 @@
   async function loadOrders() {
     try {
       const orders = await apiFetch("/api/orders");
-      if (!orders.length) {
+      allOrders = Array.isArray(orders) ? orders : [];
+      renderPaymentsTable();
+
+      if (!allOrders.length) {
         ordersTableBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-[#6E645F]">No orders placed yet.</td></tr>`;
         return;
       }
 
-      ordersTableBody.innerHTML = orders
+      ordersTableBody.innerHTML = allOrders
         .map((o) => {
           const itemsSummary = (o.items || [])
             .map((i) => `${i.name} (${i.size}) × ${i.quantity}`)
@@ -356,6 +380,243 @@
       alert(err.message);
     }
   };
+
+  function renderPaymentsTable() {
+    if (!paymentsTableBody) return;
+
+    const paidTotal = allOrders
+      .filter((o) => (o.paymentStatus || "Pending") === "Paid")
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const pendingTotal = allOrders
+      .filter((o) => (o.paymentStatus || "Pending") === "Pending")
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const refundedTotal = allOrders
+      .filter((o) => ["Refunded", "Failed"].includes(o.paymentStatus))
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+    const paidEl = document.getElementById("pay-stat-paid");
+    const pendingEl = document.getElementById("pay-stat-pending");
+    const refundedEl = document.getElementById("pay-stat-refunded");
+    if (paidEl) paidEl.textContent = `₹${paidTotal.toLocaleString("en-IN")}`;
+    if (pendingEl) pendingEl.textContent = `₹${pendingTotal.toLocaleString("en-IN")}`;
+    if (refundedEl) refundedEl.textContent = `₹${refundedTotal.toLocaleString("en-IN")}`;
+
+    const filterVal = paymentStatusFilter ? paymentStatusFilter.value : "all";
+    const filtered =
+      filterVal === "all"
+        ? allOrders
+        : allOrders.filter((o) => (o.paymentStatus || "Pending") === filterVal);
+
+    if (!filtered.length) {
+      paymentsTableBody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-[#6E645F]">No payment records found.</td></tr>`;
+      return;
+    }
+
+    paymentsTableBody.innerHTML = filtered
+      .map((o) => {
+        const payStatus = o.paymentStatus || "Pending";
+        const payMethod = o.paymentMethod || "UPI";
+        const txnId = o.transactionId || "";
+        const dateStr = new Date(o.createdAt).toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+
+        const statusColor =
+          payStatus === "Paid"
+            ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+            : payStatus === "Failed" || payStatus === "Refunded"
+            ? "border-red-300 bg-red-50 text-red-700"
+            : "border-amber-300 bg-amber-50 text-amber-700";
+
+        return `
+          <tr class="hover:bg-[#FAF6F0]/50">
+            <td class="py-3 px-4 font-semibold text-[#78364A]">${o.orderNumber}</td>
+            <td class="py-3 px-4">
+              <p class="font-medium">${o.customerName}</p>
+              <p class="text-xs text-[#6E645F]">${o.customerEmail}</p>
+            </td>
+            <td class="py-3 px-4 font-semibold">₹${Number(o.total).toLocaleString("en-IN")}</td>
+            <td class="py-3 px-4">
+              <select onchange="updatePayment('${o._id}', { paymentMethod: this.value })" class="px-2 py-1 border border-[#D8CEC3] text-xs bg-white">
+                ${["UPI", "Card", "NetBanking", "COD"]
+                  .map((m) => `<option value="${m}" ${payMethod === m ? "selected" : ""}>${m}</option>`)
+                  .join("")}
+              </select>
+            </td>
+            <td class="py-3 px-4">
+              <input type="text" value="${txnId}" placeholder="Add Txn ID"
+                onblur="updatePayment('${o._id}', { transactionId: this.value })"
+                class="w-32 px-2 py-1 border border-[#D8CEC3] text-xs focus:outline-none focus:border-[#78364A]" />
+            </td>
+            <td class="py-3 px-4">
+              <select onchange="updatePayment('${o._id}', { paymentStatus: this.value })" class="px-2 py-1 border text-xs font-semibold ${statusColor}">
+                ${["Pending", "Paid", "Failed", "Refunded"]
+                  .map((st) => `<option value="${st}" ${payStatus === st ? "selected" : ""}>${st}</option>`)
+                  .join("")}
+              </select>
+            </td>
+            <td class="py-3 px-4 text-xs text-[#6E645F]">${dateStr}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  window.updatePayment = async (orderId, payload) => {
+    try {
+      const updated = await apiFetch(`/api/orders/${orderId}/payment`, {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      });
+      allOrders = allOrders.map((o) => (o._id === orderId ? updated : o));
+      renderPaymentsTable();
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  if (paymentStatusFilter) {
+    paymentStatusFilter.addEventListener("change", renderPaymentsTable);
+  }
+
+  async function loadCategories() {
+    try {
+      allCategories = await apiFetch("/api/categories");
+      renderCategoriesTable();
+      syncProductCategoryOptions();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  function syncProductCategoryOptions() {
+    const select = document.getElementById("prod-category");
+    if (!select) return;
+    const currentVal = select.value;
+
+    if (!allCategories.length) {
+      select.innerHTML = `<option value="">No categories yet — add one in Manage Categories</option>`;
+      return;
+    }
+
+    select.innerHTML = allCategories
+      .map((c) => `<option value="${c.slug}">${c.name}</option>`)
+      .join("");
+
+    if (currentVal && allCategories.some((c) => c.slug === currentVal)) {
+      select.value = currentVal;
+    }
+  }
+
+  function renderCategoriesTable() {
+    if (!categoriesTableBody) return;
+    if (!allCategories.length) {
+      categoriesTableBody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-[#6E645F]">No custom categories yet. Add your first category above.</td></tr>`;
+      return;
+    }
+
+    categoriesTableBody.innerHTML = allCategories
+      .map(
+        (c) => `
+          <tr class="hover:bg-[#FAF6F0]/50 transition">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <img src="${c.image}" alt="${c.name}" class="w-12 h-14 object-cover border border-[#E8DFD5] bg-[#FAF6F0]" />
+                <span class="font-medium text-[#2B2523]">${c.name}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-xs text-[#6E645F]">${c.slug}</td>
+            <td class="py-3 px-4 text-xs text-[#78364A] font-medium">${c.tag || "—"}</td>
+            <td class="py-3 px-4 text-xs text-[#4A423F] max-w-xs truncate">${c.description || "—"}</td>
+            <td class="py-3 px-4 text-xs text-[#6E645F]">${c.sortOrder ?? 0}</td>
+            <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+              <button onclick="editCategory('${c._id}')" class="text-xs uppercase tracking-wider text-[#78364A] hover:underline font-medium">Edit</button>
+              <button onclick="deleteCategory('${c._id}')" class="text-xs uppercase tracking-wider text-red-600 hover:underline font-medium">Delete</button>
+            </td>
+          </tr>
+        `
+      )
+      .join("");
+  }
+
+  window.editCategory = (id) => {
+    const c = allCategories.find((item) => item._id === id);
+    if (!c) return;
+    document.getElementById("cat-edit-id").value = c._id;
+    document.getElementById("cat-name").value = c.name || "";
+    document.getElementById("cat-slug").value = c.slug || "";
+    document.getElementById("cat-tag").value = c.tag || "";
+    document.getElementById("cat-image").value = c.image || "";
+    document.getElementById("cat-order").value = c.sortOrder ?? 0;
+    document.getElementById("cat-description").value = c.description || "";
+
+    catFormTitle.textContent = `Edit Category: ${c.name}`;
+    catResetFormBtn.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.deleteCategory = async (id) => {
+    if (!confirm("Delete this category from MongoDB?")) return;
+    try {
+      await apiFetch(`/api/categories/${id}`, { method: "DELETE" });
+      await loadCategories();
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  function resetCategoryForm() {
+    if (!categoryForm) return;
+    categoryForm.reset();
+    document.getElementById("cat-edit-id").value = "";
+    document.getElementById("cat-order").value = 0;
+    catFormTitle.textContent = "Add New Category";
+    catResetFormBtn.classList.add("hidden");
+  }
+
+  if (catResetFormBtn) {
+    catResetFormBtn.addEventListener("click", resetCategoryForm);
+  }
+
+  if (categoryForm) {
+    categoryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      catFormStatus.textContent = "Saving...";
+
+      const editId = document.getElementById("cat-edit-id").value;
+      const payload = {
+        name: document.getElementById("cat-name").value.trim(),
+        slug: document.getElementById("cat-slug").value.trim(),
+        tag: document.getElementById("cat-tag").value.trim(),
+        image: document.getElementById("cat-image").value.trim(),
+        sortOrder: Number(document.getElementById("cat-order").value || 0),
+        description: document.getElementById("cat-description").value.trim(),
+      };
+
+      try {
+        if (editId) {
+          await apiFetch(`/api/categories/${editId}`, {
+            method: "PUT",
+            body: JSON.stringify(payload),
+          });
+          catFormStatus.textContent = "Category updated!";
+        } else {
+          await apiFetch("/api/categories", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          catFormStatus.textContent = "Category added!";
+        }
+        resetCategoryForm();
+        await loadCategories();
+        setTimeout(() => (catFormStatus.textContent = ""), 2500);
+      } catch (err) {
+        catFormStatus.textContent = `Error: ${err.message}`;
+      }
+    });
+  }
 
   verifySession();
 })();

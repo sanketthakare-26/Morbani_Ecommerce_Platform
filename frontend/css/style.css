@@ -761,9 +761,9 @@
 
 .morb-navbar.is-scrolled,
 .morb-navbar.is-search-open {
-  background-color: rgba(250, 246, 240, 0.86);
+  background-color: rgba(250, 246, 240, 0.94);
   backdrop-filter: blur(10px);
-  border-bottom-color: rgba(185, 154, 104, 0.28);
+  border-bottom-color: transparent;
   box-shadow: 0 6px 20px -16px rgba(48, 42, 41, 0.14);
 }
 
@@ -3873,4 +3873,234 @@ body.has-drawer-open {
   object-fit: cover;
   object-position: center 15%;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Unified User Panel Navigation:
+   - Desktop: Single-line menu bar below the logo; minimizes on scroll.
+   - Mobile: Flipkart-style fixed bottom navigation bar.
+   ========================================================================== */
+
+/* Hide legacy side nav links & mobile hamburger trigger */
+.morb-navbar__nav--left,
+.morb-navbar__right > .morb-navbar__nav,
+.morb-navbar__mobile-trigger {
+  display: none !important;
+}
+
+.morb-navbar__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  min-height: auto;
+  padding-block: 0.45rem;
+  gap: 2.5rem;
+  transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.morb-navbar.is-minimized .morb-navbar__inner {
+  padding-block: 0.2rem;
+}
+
+.morb-brand-logo {
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.morb-brand-logo img {
+  display: block;
+  height: 6.5rem;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.morb-navbar.is-minimized .morb-brand-logo img {
+  height: 4.25rem;
+}
+
+/* Desktop Single-Line Menu Bar Inline With Left Logo (Minimizes on scroll) */
+.morb-subnav {
+  grid-column: 2;
+  justify-self: start;
+  width: auto;
+  background: transparent;
+  border: 0;
+}
+
+.morb-subnav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.25rem;
+  height: auto;
+  white-space: nowrap;
+  transition: gap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.morb-navbar.is-minimized .morb-subnav__inner {
+  gap: 1.75rem;
+}
+
+.morb-subnav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-dark, #302A29);
+  text-decoration: none;
+  padding-block: 0.3rem;
+  transition: color 0.2s ease, font-size 0.28s ease;
+}
+
+.morb-navbar.is-minimized .morb-subnav__link {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  padding-block: 0.2rem;
+}
+
+.morb-subnav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-heritage-wine, #78364A);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.morb-subnav__link:hover,
+.morb-subnav__link.is-active {
+  color: var(--color-heritage-wine, #78364A);
+  font-weight: 600;
+}
+
+.morb-subnav__link:hover::after,
+.morb-subnav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Flipkart-Style Mobile Bottom Navigation Bar */
+.morb-mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .morb-navbar__inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding-block: 0.35rem;
+  }
+
+  .morb-brand-logo {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .morb-subnav {
+    display: none !important;
+  }
+
+  .morb-brand-logo img {
+    height: 4rem;
+  }
+
+  .morb-navbar.is-minimized .morb-brand-logo img {
+    height: 3.35rem;
+  }
+
+  body {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .morb-mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: stretch;
+    background-color: rgba(255, 253, 250, 0.98);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(185, 154, 104, 0.32);
+    box-shadow: 0 -4px 20px -8px rgba(48, 42, 41, 0.16);
+    padding-top: 0.25rem;
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .morb-mobile-bottom-nav__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.3rem 0.2rem;
+    text-decoration: none;
+    color: #5A514D;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    transition: color 0.18s ease, transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .morb-mobile-bottom-nav__item::before {
+    content: "";
+    position: absolute;
+    top: -0.25rem;
+    left: 25%;
+    right: 25%;
+    height: 2.5px;
+    border-radius: 0 0 4px 4px;
+    background-color: var(--color-heritage-wine, #78364A);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .morb-mobile-bottom-nav__item svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .morb-mobile-bottom-nav__item:active {
+    transform: scale(0.94);
+  }
+
+  .morb-mobile-bottom-nav__item.is-active {
+    color: var(--color-heritage-wine, #78364A);
+    font-weight: 700;
+  }
+
+  .morb-mobile-bottom-nav__item.is-active::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .morb-mobile-bottom-nav__item.is-active svg {
+    stroke-width: 2.2;
+  }
 }
